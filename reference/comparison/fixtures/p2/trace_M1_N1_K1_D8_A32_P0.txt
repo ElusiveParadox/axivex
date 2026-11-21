@@ -1,0 +1,16 @@
+zero_x_seq 1 1 0 1 0 0 0 0 0 0 0 0 0
+zero_x_seq 2 2 0 1 0 0 0 1 1 1 1 0 0
+zero_x_seq 3 3 1 1 0 0 0 0 0 0 0 0 1
+zero_x_seq 4 4 2 0 1 1 0 0 0 0 0 0 0
+seq_x_zero 1 1 2 1 0 0 0 0 0 0 0 0 0
+seq_x_zero 2 2 0 1 0 0 1 0 1 1 1 0 0
+seq_x_zero 3 3 1 1 0 0 0 0 0 0 0 0 1
+seq_x_zero 4 4 2 0 1 1 0 0 0 0 0 0 0
+eye_x_seq 1 1 2 1 0 0 0 0 0 0 0 0 0
+eye_x_seq 2 2 0 1 0 0 1 1 1 1 1 0 0
+eye_x_seq 3 3 1 1 0 0 0 0 0 0 0 1 1
+eye_x_seq 4 4 2 0 1 1 0 0 0 0 0 1 0
+seq_x_eye 1 1 2 1 0 0 0 0 0 0 0 1 0
+seq_x_eye 2 2 0 1 0 0 1 1 1 1 1 0 0
+seq_x_eye 3 3 1 1 0 0 0 0 0 0 0 1 1
+seq_x_eye 4 4 2 0 1 1 0 0 0 0 0 1 0
