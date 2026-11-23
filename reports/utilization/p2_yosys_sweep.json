@@ -1,0 +1,441 @@
+{
+ "tool": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)",
+ "date": "2026-11-23",
+ "flow": "synth_xilinx -family xc7 -flatten",
+ "results": [
+  {
+   "name": "Phase I axivex_top 4x4 (packed 776-bit interface)",
+   "top": "axivex_top",
+   "params": {},
+   "lut": 212,
+   "ff": 1399,
+   "dsp": 16,
+   "carry4": 4,
+   "bram": 0,
+   "lutram": 0,
+   "muxf": 0,
+   "ibuf": 259,
+   "obuf": 517,
+   "inv": 5,
+   "stat": "reports/synthesis/p2/p1_top.stat.txt"
+  },
+  {
+   "name": "P2 engine 4x4x4 PIPE=0",
+   "top": "axivex2_engine",
+   "params": {
+    "PIPE": 0
+   },
+   "lut": 204,
+   "ff": 124,
+   "dsp": 16,
+   "carry4": 12,
+   "bram": 0,
+   "lutram": 0,
+   "muxf": 0,
+   "ibuf": 259,
+   "obuf": 517,
+   "inv": 11,
+   "stat": "reports/synthesis/p2/p2_engine_4x4_p0.stat.txt"
+  },
+  {
+   "name": "P2 engine 4x4x4 PIPE=1",
+   "top": "axivex2_engine",
+   "params": {
+    "PIPE": 1
+   },
+   "lut": 145,
+   "ff": 196,
+   "dsp": 16,
+   "carry4": 12,
+   "bram": 0,
+   "lutram": 0,
+   "muxf": 0,
+   "ibuf": 259,
+   "obuf": 517,
+   "inv": 11,
+   "stat": "reports/synthesis/p2/p2_engine_4x4_p1.stat.txt"
+  },
+  {
+   "name": "P2 engine 4x4x4 using Phase I PE (ablation)",
+   "top": "axivex2_engine_p1pe",
+   "params": {},
+   "lut": 218,
+   "ff": 636,
+   "dsp": 16,
+   "carry4": 12,
+   "bram": 0,
+   "lutram": 0,
+   "muxf": 0,
+   "ibuf": 259,
+   "obuf": 517,
+   "inv": 11,
+   "stat": "reports/synthesis/p2/p2_engine_4x4_p1pe.stat.txt"
+  },
+  {
+   "name": "Single-MAC baseline 4x4x4",
+   "top": "baseline_single_mac",
+   "params": {},
+   "lut": 721,
+   "ff": 523,
+   "dsp": 1,
+   "carry4": 3,
+   "bram": 0,
+   "lutram": 0,
+   "muxf": 0,
+   "ibuf": 259,
+   "obuf": 516,
+   "inv": 5,
+   "stat": "reports/synthesis/p2/baseline_4x4.stat.txt"
+  },
+  {
+   "name": "P2 top 4x4x4 banks=2 QUANT=1",
+   "top": "axivex2_top",
+   "params": {
+    "NUM_BANKS": 2,
+    "QUANT_EN": 1
+   },
+   "lut": 1259,
+   "ff": 680,
+   "dsp": 16,
+   "carry4": 25,
+   "bram": 0,
+   "lutram": 0,
+   "muxf": 0,
+   "ibuf": 25,
+   "obuf": 55,
+   "inv": 15,
+   "stat": "reports/synthesis/p2/p2_top_4x4_b2_q1.stat.txt"
+  },
+  {
+   "name": "P2 top 4x4x4 banks=2 QUANT=0",
+   "top": "axivex2_top",
+   "params": {
+    "NUM_BANKS": 2,
+    "QUANT_EN": 0
+   },
+   "lut": 1075,
+   "ff": 680,
+   "dsp": 16,
+   "carry4": 10,
+   "bram": 0,
+   "lutram": 0,
+   "muxf": 0,
+   "ibuf": 25,
+   "obuf": 55,
+   "inv": 10,
+   "stat": "reports/synthesis/p2/p2_top_4x4_b2_q0.stat.txt"
+  },
+  {
+   "name": "P2 top 4x4x4 banks=1 QUANT=1",
+   "top": "axivex2_top",
+   "params": {
+    "NUM_BANKS": 1,
+    "QUANT_EN": 1
+   },
+   "lut": 867,
+   "ff": 422,
+   "dsp": 16,
+   "carry4": 22,
+   "bram": 0,
+   "lutram": 0,
+   "muxf": 0,
+   "ibuf": 25,
+   "obuf": 55,
+   "inv": 14,
+   "stat": "reports/synthesis/p2/p2_top_4x4_b1_q1.stat.txt"
+  },
+  {
+   "name": "P2 top 4x4x4 banks=1 QUANT=0",
+   "top": "axivex2_top",
+   "params": {
+    "NUM_BANKS": 1,
+    "QUANT_EN": 0
+   },
+   "lut": 690,
+   "ff": 422,
+   "dsp": 16,
+   "carry4": 7,
+   "bram": 0,
+   "lutram": 0,
+   "muxf": 0,
+   "ibuf": 25,
+   "obuf": 55,
+   "inv": 9,
+   "stat": "reports/synthesis/p2/p2_top_4x4_b1_q0.stat.txt"
+  },
+  {
+   "name": "P2 top 4x4x4 banks=2 PIPE=1",
+   "top": "axivex2_top",
+   "params": {
+    "PIPE": 1
+   },
+   "lut": 1258,
+   "ff": 752,
+   "dsp": 16,
+   "carry4": 24,
+   "bram": 0,
+   "lutram": 0,
+   "muxf": 0,
+   "ibuf": 25,
+   "obuf": 55,
+   "inv": 15,
+   "stat": "reports/synthesis/p2/p2_top_4x4_p1.stat.txt"
+  },
+  {
+   "name": "P2 engine 2x2x2 PIPE=0",
+   "top": "axivex2_engine",
+   "params": {
+    "M": 2,
+    "N": 2,
+    "K": 2
+   },
+   "lut": 62,
+   "ff": 20,
+   "dsp": 4,
+   "carry4": 4,
+   "bram": 0,
+   "lutram": 0,
+   "muxf": 0,
+   "ibuf": 67,
+   "obuf": 133,
+   "inv": 7,
+   "stat": "reports/synthesis/p2/p2_engine_2x2.stat.txt"
+  },
+  {
+   "name": "P2 engine 3x3x3 PIPE=0",
+   "top": "axivex2_engine",
+   "params": {
+    "M": 3,
+    "N": 3,
+    "K": 3
+   },
+   "lut": 158,
+   "ff": 37,
+   "dsp": 9,
+   "carry4": 8,
+   "bram": 0,
+   "lutram": 0,
+   "muxf": 0,
+   "ibuf": 147,
+   "obuf": 293,
+   "inv": 8,
+   "stat": "reports/synthesis/p2/p2_engine_3x3.stat.txt"
+  },
+  {
+   "name": "P2 engine 5x5x5 PIPE=0",
+   "top": "axivex2_engine",
+   "params": {
+    "M": 5,
+    "N": 5,
+    "K": 5
+   },
+   "lut": 400,
+   "ff": 251,
+   "dsp": 25,
+   "carry4": 24,
+   "bram": 0,
+   "lutram": 0,
+   "muxf": 0,
+   "ibuf": 403,
+   "obuf": 805,
+   "inv": 12,
+   "stat": "reports/synthesis/p2/p2_engine_5x5.stat.txt"
+  },
+  {
+   "name": "P2 engine 6x6x6 PIPE=0",
+   "top": "axivex2_engine",
+   "params": {
+    "M": 6,
+    "N": 6,
+    "K": 6
+   },
+   "lut": 543,
+   "ff": 416,
+   "dsp": 36,
+   "carry4": 27,
+   "bram": 0,
+   "lutram": 0,
+   "muxf": 8,
+   "ibuf": 579,
+   "obuf": 1157,
+   "inv": 16,
+   "stat": "reports/synthesis/p2/p2_engine_6x6.stat.txt"
+  },
+  {
+   "name": "P2 engine 8x8x8 PIPE=0",
+   "top": "axivex2_engine",
+   "params": {
+    "M": 8,
+    "N": 8,
+    "K": 8
+   },
+   "lut": 637,
+   "ff": 863,
+   "dsp": 64,
+   "carry4": 29,
+   "bram": 0,
+   "lutram": 0,
+   "muxf": 0,
+   "ibuf": 1027,
+   "obuf": 2053,
+   "inv": 13,
+   "stat": "reports/synthesis/p2/p2_engine_8x8.stat.txt"
+  },
+  {
+   "name": "P2 engine 9x9x9 PIPE=0",
+   "top": "axivex2_engine",
+   "params": {
+    "M": 9,
+    "N": 9,
+    "K": 9
+   },
+   "lut": 1123,
+   "ff": 1145,
+   "dsp": 81,
+   "carry4": 57,
+   "bram": 0,
+   "lutram": 0,
+   "muxf": 0,
+   "ibuf": 1299,
+   "obuf": 2597,
+   "inv": 18,
+   "stat": "reports/synthesis/p2/p2_engine_9x9.stat.txt"
+  },
+  {
+   "name": "P2 engine 10x10x10 PIPE=0",
+   "top": "axivex2_engine",
+   "params": {
+    "M": 10,
+    "N": 10,
+    "K": 10
+   },
+   "lut": 1385,
+   "ff": 1466,
+   "dsp": 100,
+   "carry4": 61,
+   "bram": 0,
+   "lutram": 0,
+   "muxf": 0,
+   "ibuf": 1603,
+   "obuf": 3205,
+   "inv": 22,
+   "stat": "reports/synthesis/p2/p2_engine_10x10.stat.txt"
+  },
+  {
+   "name": "P2 top 2x2x2 banks=2",
+   "top": "axivex2_top",
+   "params": {
+    "M": 2,
+    "N": 2,
+    "K": 2
+   },
+   "lut": 466,
+   "ff": 166,
+   "dsp": 4,
+   "carry4": 20,
+   "bram": 0,
+   "lutram": 0,
+   "muxf": 3,
+   "ibuf": 23,
+   "obuf": 53,
+   "inv": 11,
+   "stat": "reports/synthesis/p2/p2_top_2x2_b2.stat.txt"
+  },
+  {
+   "name": "P2 top 6x6x6 banks=2",
+   "top": "axivex2_top",
+   "params": {
+    "M": 6,
+    "N": 6,
+    "K": 6
+   },
+   "lut": 2765,
+   "ff": 1655,
+   "dsp": 36,
+   "carry4": 32,
+   "bram": 0,
+   "lutram": 0,
+   "muxf": 0,
+   "ibuf": 27,
+   "obuf": 57,
+   "inv": 21,
+   "stat": "reports/synthesis/p2/p2_top_6x6_b2.stat.txt"
+  },
+  {
+   "name": "P2 top 8x8x8 banks=2",
+   "top": "axivex2_top",
+   "params": {
+    "M": 8,
+    "N": 8,
+    "K": 8
+   },
+   "lut": 4704,
+   "ff": 3053,
+   "dsp": 64,
+   "carry4": 30,
+   "bram": 0,
+   "lutram": 0,
+   "muxf": 5,
+   "ibuf": 27,
+   "obuf": 57,
+   "inv": 18,
+   "stat": "reports/synthesis/p2/p2_top_8x8_b2.stat.txt"
+  },
+  {
+   "name": "P2 engine 4x4x4 DATA_W=4 ACC_W=12",
+   "top": "axivex2_engine",
+   "params": {
+    "DATA_W": 4,
+    "ACC_W": 12
+   },
+   "lut": 905,
+   "ff": 348,
+   "dsp": 0,
+   "carry4": 60,
+   "bram": 0,
+   "lutram": 0,
+   "muxf": 89,
+   "ibuf": 131,
+   "obuf": 197,
+   "inv": 11,
+   "stat": "reports/synthesis/p2/p2_engine_4x4_d4.stat.txt"
+  },
+  {
+   "name": "P2 engine 4x4x4 DATA_W=16 ACC_W=40",
+   "top": "axivex2_engine",
+   "params": {
+    "DATA_W": 16,
+    "ACC_W": 40
+   },
+   "lut": 332,
+   "ff": 188,
+   "dsp": 16,
+   "carry4": 12,
+   "bram": 0,
+   "lutram": 0,
+   "muxf": 0,
+   "ibuf": 515,
+   "obuf": 645,
+   "inv": 11,
+   "stat": "reports/synthesis/p2/p2_engine_4x4_d16.stat.txt"
+  },
+  {
+   "name": "P2 engine 4x4x8 (K=8) ACC_W=32",
+   "top": "axivex2_engine",
+   "params": {
+    "K": 8
+   },
+   "lut": 273,
+   "ff": 125,
+   "dsp": 16,
+   "carry4": 14,
+   "bram": 0,
+   "lutram": 0,
+   "muxf": 0,
+   "ibuf": 515,
+   "obuf": 517,
+   "inv": 9,
+   "stat": "reports/synthesis/p2/p2_engine_4x4_k8.stat.txt"
+  }
+ ]
+}
