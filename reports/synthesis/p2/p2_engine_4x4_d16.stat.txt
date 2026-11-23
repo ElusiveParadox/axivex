@@ -1,0 +1,28 @@
+
+14. Printing statistics.
+
+=== axivex2_engine ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      512 wires
+     4011 wire bits
+       78 public wires
+     3074 public wire bits
+       11 ports
+     1160 port bits
+     1755 cells
+       35   $scopeinfo
+        1   BUFG
+       12   CARRY4
+       16   DSP48E1
+      188   FDRE
+      515   IBUF
+       11   INV
+       74   LUT2
+        9   LUT3
+      108   LUT4
+       10   LUT5
+      131   LUT6
+      645   OBUF
+

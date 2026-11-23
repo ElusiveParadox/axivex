@@ -1,0 +1,28 @@
+
+13. Printing statistics.
+
+=== baseline_single_mac ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      781 wires
+     2756 wire bits
+       16 public wires
+     1329 public wire bits
+       10 ports
+      775 port bits
+     2030 cells
+        1   $scopeinfo
+        1   BUFG
+        3   CARRY4
+        1   DSP48E1
+      523   FDRE
+      259   IBUF
+        5   INV
+       37   LUT2
+        1   LUT3
+      594   LUT4
+        5   LUT5
+       84   LUT6
+      516   OBUF
+

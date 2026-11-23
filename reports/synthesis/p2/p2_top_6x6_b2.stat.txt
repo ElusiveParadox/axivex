@@ -1,0 +1,28 @@
+
+14. Printing statistics.
+
+=== axivex2_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     2560 wires
+     8672 wire bits
+      139 public wires
+     3470 public wire bits
+       22 ports
+       84 port bits
+     4671 cells
+       77   $scopeinfo
+        1   BUFG
+       32   CARRY4
+       36   DSP48E1
+     1655   FDRE
+       27   IBUF
+       21   INV
+      217   LUT2
+      118   LUT3
+      242   LUT4
+      348   LUT5
+     1840   LUT6
+       57   OBUF
+

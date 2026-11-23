@@ -1,0 +1,63 @@
+{
+   "creator": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)",
+   "invocation": "stat -json ",
+   "modules": {
+      "\\axivex2_engine": {
+         "num_wires":         512,
+         "num_wire_bits":     4011,
+         "num_pub_wires":     78,
+         "num_pub_wire_bits": 3074,
+         "num_ports":         11,
+         "num_port_bits":     1160,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         1755,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$scopeinfo": 35,
+            "BUFG": 1,
+            "CARRY4": 12,
+            "DSP48E1": 16,
+            "FDRE": 188,
+            "IBUF": 515,
+            "INV": 11,
+            "LUT2": 74,
+            "LUT3": 9,
+            "LUT4": 108,
+            "LUT5": 10,
+            "LUT6": 131,
+            "OBUF": 645
+         }
+      }
+   },
+      "design": {
+         "num_wires":         512,
+         "num_wire_bits":     4011,
+         "num_pub_wires":     78,
+         "num_pub_wire_bits": 3074,
+         "num_ports":         11,
+         "num_port_bits":     1160,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         1755,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$scopeinfo": 35,
+            "BUFG": 1,
+            "CARRY4": 12,
+            "DSP48E1": 16,
+            "FDRE": 188,
+            "IBUF": 515,
+            "INV": 11,
+            "LUT2": 74,
+            "LUT3": 9,
+            "LUT4": 108,
+            "LUT5": 10,
+            "LUT6": 131,
+            "OBUF": 645
+         }
+      }
+}
+
