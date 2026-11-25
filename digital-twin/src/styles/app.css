@@ -64,3 +64,14 @@ th { color:var(--mut); font-weight:600; } tr.cur td { background:#1f2a3a; }
 .wave { font-family:ui-monospace,Menlo,monospace; } .wave-tick { fill:var(--mut); font-size:10px; } .wave-name { fill:var(--mut); font-size:11px; }
 .wave-hi { stroke:var(--teal); stroke-width:2; } .wave-lo { stroke:#4b5563; stroke-width:2; } .wave-bus { fill:#0f141b; stroke:var(--line); } .wave-val { fill:var(--fg); font-size:10px; } .wave-cursor { fill:rgba(47,129,247,.15); }
 .fsm { display:flex; gap:10px; margin:6px 0; } .node { padding:6px 14px; border:1px solid var(--line); border-radius:16px; font-family:ui-monospace,Menlo,monospace; } .node.active { background:var(--acc); border-color:var(--acc); color:#fff; }
+/* ---- Phase II pages ---- */
+.p2-form { display:flex; gap:14px; flex-wrap:wrap; align-items:center; margin:8px 0; } .p2-form label { display:flex; gap:6px; align-items:center; color:var(--mut); }
+.p2-form select, .p2-form input[type=number] { background:#0d1117; color:var(--fg); border:1px solid var(--line); border-radius:5px; padding:3px 6px; font:inherit; }
+.p2-mats { display:flex; gap:32px; flex-wrap:wrap; margin-top:8px; }
+.p2-mesh { display:grid; gap:22px 28px; align-items:stretch; margin:14px 0; overflow:auto; padding-bottom:8px; }
+.pe.compact { min-height:84px; padding:4px 6px; } .pe.compact .arrow.east { right:-28px; } 
+.p2-sel { display:flex; gap:20px; flex-wrap:wrap; font-family:ui-monospace,Menlo,monospace; color:var(--mut); margin:6px 0; } .p2-sel b { color:var(--fg); }
+.p2-bars { display:flex; gap:24px; flex-wrap:wrap; margin-top:10px; }
+.banks { display:flex; gap:8px; } .bank { border:1px solid var(--line); border-radius:6px; padding:6px 10px; font-size:12px; background:#0f141b; color:var(--mut); }
+.bank.fill { border-color:var(--warn); color:var(--warn); } .bank.full { border-color:#c084fc; color:#c084fc; } .bank.run { border-color:var(--teal); color:var(--teal); }
+.chips { display:flex; flex-wrap:wrap; } .chip.on { border-color:var(--ok); color:var(--ok); }
