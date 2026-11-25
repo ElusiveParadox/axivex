@@ -16,6 +16,12 @@ jobs:
         run: make test-mac test-pe test-outbuf test-array test-top test-random
       - name: Verilator lint
         run: make lint
+      - name: Phase II regression (PE, engine configs, baseline, quantiser, handshake top, parameterised lint)
+        run: make test-p2
+      - name: Phase II mutation test (injected RTL bugs must be caught)
+        run: make mutation-p2
+      - name: Phase II Yosys synthesis sweep (subset)
+        run: python3 scripts/synth_sweep_p2.py p1_top p2_engine_4x4 p2_top_4x4_b2_q1 baseline_4x4
       - name: Yosys synthesis (open-source; no vendor tools)
         run: bash scripts/run_synthesis.sh
       - name: Upload synthesis reports
