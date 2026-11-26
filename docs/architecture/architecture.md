@@ -1,6 +1,5 @@
 # AXIVEX architecture (Phase I)
 
-![HLD](hld.svg)
 
 AXIVEX computes `C(4x4, INT32) = A(4x4, INT8) x B(4x4, INT8)` on a 4x4 output-stationary systolic array.
 This document is the contract that the RTL (`rtl/`), the testbenches (`tb/`), the Python reference
