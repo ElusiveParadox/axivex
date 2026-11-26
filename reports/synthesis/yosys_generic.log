@@ -1,0 +1,2063 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Running command `
+  read_verilog rtl/mac_unit.v rtl/processing_element.v rtl/systolic_array_4x4.v rtl/input_buffers.v rtl/skew_scheduler.v rtl/array_controller.v rtl/output_buffer.v rtl/matrix_data_interface.v rtl/axivex_top.v
+  hierarchy -check -top axivex_top
+  proc; opt; check -assert
+  tee -o reports/synthesis/yosys_generic_hier_stat.txt stat
+  synth -flatten -top axivex_top
+  check -assert
+  tee -o reports/synthesis/yosys_generic_flat_stat.txt stat
+  write_verilog -noattr reports/synthesis/axivex_generic_netlist.v
+' --
+
+1. Executing Verilog-2005 frontend: rtl/mac_unit.v
+Parsing Verilog input from `rtl/mac_unit.v' to AST representation.
+Generating RTLIL representation for module `\mac_unit'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/processing_element.v
+Parsing Verilog input from `rtl/processing_element.v' to AST representation.
+Generating RTLIL representation for module `\processing_element'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/systolic_array_4x4.v
+Parsing Verilog input from `rtl/systolic_array_4x4.v' to AST representation.
+Generating RTLIL representation for module `\systolic_array_4x4'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/input_buffers.v
+Parsing Verilog input from `rtl/input_buffers.v' to AST representation.
+Generating RTLIL representation for module `\input_buffers'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: rtl/skew_scheduler.v
+Parsing Verilog input from `rtl/skew_scheduler.v' to AST representation.
+Generating RTLIL representation for module `\skew_scheduler'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: rtl/array_controller.v
+Parsing Verilog input from `rtl/array_controller.v' to AST representation.
+Generating RTLIL representation for module `\array_controller'.
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: rtl/output_buffer.v
+Parsing Verilog input from `rtl/output_buffer.v' to AST representation.
+Generating RTLIL representation for module `\output_buffer'.
+Successfully finished Verilog frontend.
+
+8. Executing Verilog-2005 frontend: rtl/matrix_data_interface.v
+Parsing Verilog input from `rtl/matrix_data_interface.v' to AST representation.
+Generating RTLIL representation for module `\matrix_data_interface'.
+Successfully finished Verilog frontend.
+
+9. Executing Verilog-2005 frontend: rtl/axivex_top.v
+Parsing Verilog input from `rtl/axivex_top.v' to AST representation.
+Generating RTLIL representation for module `\axivex_top'.
+Successfully finished Verilog frontend.
+
+10. Executing HIERARCHY pass (managing design hierarchy).
+
+10.1. Analyzing design hierarchy..
+Top module:  \axivex_top
+Used module:     \output_buffer
+Used module:     \systolic_array_4x4
+Used module:         \processing_element
+Used module:             \mac_unit
+Used module:     \skew_scheduler
+Used module:     \array_controller
+Used module:     \input_buffers
+Used module:     \matrix_data_interface
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+
+10.2. Executing AST frontend in derive mode using pre-parsed AST for module `\mac_unit'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Generating RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\mac_unit'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+
+10.3. Executing AST frontend in derive mode using pre-parsed AST for module `\processing_element'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Generating RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element'.
+Parameter \ACC_W = 32
+
+10.4. Executing AST frontend in derive mode using pre-parsed AST for module `\output_buffer'.
+Parameter \ACC_W = 32
+Generating RTLIL representation for module `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+
+10.5. Executing AST frontend in derive mode using pre-parsed AST for module `\systolic_array_4x4'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Generating RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\systolic_array_4x4'.
+Parameter \DATA_W = 8
+Parameter \CNT_W = 4
+
+10.6. Executing AST frontend in derive mode using pre-parsed AST for module `\skew_scheduler'.
+Parameter \DATA_W = 8
+Parameter \CNT_W = 4
+Generating RTLIL representation for module `$paramod$44cd147fb91e779aa0509036dc04b2306d3a3cfa\skew_scheduler'.
+Parameter \CNT_W = 4
+Parameter \LAST_CYCLE = 9
+
+10.7. Executing AST frontend in derive mode using pre-parsed AST for module `\array_controller'.
+Parameter \CNT_W = 4
+Parameter \LAST_CYCLE = 9
+Generating RTLIL representation for module `$paramod$d959c00064984aeb56aa60240f8f5bcb728e8731\array_controller'.
+Parameter \DATA_W = 8
+
+10.8. Executing AST frontend in derive mode using pre-parsed AST for module `\input_buffers'.
+Parameter \DATA_W = 8
+Generating RTLIL representation for module `$paramod\input_buffers\DATA_W=s32'00000000000000000000000000001000'.
+
+10.9. Analyzing design hierarchy..
+Top module:  \axivex_top
+Used module:     $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000
+Used module:     $paramod$174639793641f67d9f356196e99aa2188f4235c1\systolic_array_4x4
+Used module:         \processing_element
+Used module:             $paramod$174639793641f67d9f356196e99aa2188f4235c1\mac_unit
+Used module:     $paramod$44cd147fb91e779aa0509036dc04b2306d3a3cfa\skew_scheduler
+Used module:     $paramod$d959c00064984aeb56aa60240f8f5bcb728e8731\array_controller
+Used module:     $paramod\input_buffers\DATA_W=s32'00000000000000000000000000001000
+Used module:     \matrix_data_interface
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element'.
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element'.
+
+10.10. Analyzing design hierarchy..
+Top module:  \axivex_top
+Used module:     $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000
+Used module:     $paramod$174639793641f67d9f356196e99aa2188f4235c1\systolic_array_4x4
+Used module:         $paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element
+Used module:             \mac_unit
+Used module:     $paramod$44cd147fb91e779aa0509036dc04b2306d3a3cfa\skew_scheduler
+Used module:     $paramod$d959c00064984aeb56aa60240f8f5bcb728e8731\array_controller
+Used module:     $paramod\input_buffers\DATA_W=s32'00000000000000000000000000001000
+Used module:     \matrix_data_interface
+Parameter \DATA_W = 8
+Parameter \ACC_W = 32
+Found cached RTLIL representation for module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\mac_unit'.
+
+10.11. Analyzing design hierarchy..
+Top module:  \axivex_top
+Used module:     $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000
+Used module:     $paramod$174639793641f67d9f356196e99aa2188f4235c1\systolic_array_4x4
+Used module:         $paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element
+Used module:             $paramod$174639793641f67d9f356196e99aa2188f4235c1\mac_unit
+Used module:     $paramod$44cd147fb91e779aa0509036dc04b2306d3a3cfa\skew_scheduler
+Used module:     $paramod$d959c00064984aeb56aa60240f8f5bcb728e8731\array_controller
+Used module:     $paramod\input_buffers\DATA_W=s32'00000000000000000000000000001000
+Used module:     \matrix_data_interface
+
+10.12. Analyzing design hierarchy..
+Top module:  \axivex_top
+Used module:     $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000
+Used module:     $paramod$174639793641f67d9f356196e99aa2188f4235c1\systolic_array_4x4
+Used module:         $paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element
+Used module:             $paramod$174639793641f67d9f356196e99aa2188f4235c1\mac_unit
+Used module:     $paramod$44cd147fb91e779aa0509036dc04b2306d3a3cfa\skew_scheduler
+Used module:     $paramod$d959c00064984aeb56aa60240f8f5bcb728e8731\array_controller
+Used module:     $paramod\input_buffers\DATA_W=s32'00000000000000000000000000001000
+Used module:     \matrix_data_interface
+Removing unused module `\output_buffer'.
+Removing unused module `\array_controller'.
+Removing unused module `\skew_scheduler'.
+Removing unused module `\input_buffers'.
+Removing unused module `\systolic_array_4x4'.
+Removing unused module `\processing_element'.
+Removing unused module `\mac_unit'.
+Removed 7 unused modules.
+
+11. Executing PROC pass (convert processes to netlists).
+
+11.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+11.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$rtl/matrix_data_interface.v:21$179 in module matrix_data_interface.
+Marked 1 switch rules as full_case in process $proc$rtl/input_buffers.v:17$357 in module $paramod\input_buffers\DATA_W=s32'00000000000000000000000000001000.
+Marked 2 switch rules as full_case in process $proc$rtl/array_controller.v:45$344 in module $paramod$d959c00064984aeb56aa60240f8f5bcb728e8731\array_controller.
+Marked 4 switch rules as full_case in process $proc$rtl/array_controller.v:33$341 in module $paramod$d959c00064984aeb56aa60240f8f5bcb728e8731\array_controller.
+Marked 1 switch rules as full_case in process $proc$rtl/output_buffer.v:41$262 in module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.
+Marked 1 switch rules as full_case in process $proc$rtl/output_buffer.v:41$259 in module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.
+Marked 1 switch rules as full_case in process $proc$rtl/output_buffer.v:41$256 in module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.
+Marked 1 switch rules as full_case in process $proc$rtl/output_buffer.v:41$253 in module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.
+Marked 1 switch rules as full_case in process $proc$rtl/output_buffer.v:41$250 in module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.
+Marked 1 switch rules as full_case in process $proc$rtl/output_buffer.v:41$247 in module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.
+Marked 1 switch rules as full_case in process $proc$rtl/output_buffer.v:41$244 in module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.
+Marked 1 switch rules as full_case in process $proc$rtl/output_buffer.v:41$241 in module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.
+Marked 1 switch rules as full_case in process $proc$rtl/output_buffer.v:41$238 in module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.
+Marked 1 switch rules as full_case in process $proc$rtl/output_buffer.v:41$235 in module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.
+Marked 1 switch rules as full_case in process $proc$rtl/output_buffer.v:41$232 in module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.
+Marked 1 switch rules as full_case in process $proc$rtl/output_buffer.v:41$229 in module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.
+Marked 1 switch rules as full_case in process $proc$rtl/output_buffer.v:41$226 in module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.
+Marked 1 switch rules as full_case in process $proc$rtl/output_buffer.v:41$223 in module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.
+Marked 1 switch rules as full_case in process $proc$rtl/output_buffer.v:41$220 in module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.
+Marked 1 switch rules as full_case in process $proc$rtl/output_buffer.v:41$217 in module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.
+Marked 1 switch rules as full_case in process $proc$rtl/output_buffer.v:53$211 in module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.
+Marked 1 switch rules as full_case in process $proc$rtl/processing_element.v:52$188 in module $paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element.
+Removed a total of 0 dead cases.
+
+11.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 10 redundant assignments.
+Promoted 3 assignments to connections.
+
+11.4. Executing PROC_INIT pass (extract init attributes).
+
+11.5. Executing PROC_ARST pass (detect async resets in processes).
+
+11.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~47 debug messages>
+
+11.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\matrix_data_interface.$proc$rtl/matrix_data_interface.v:21$179'.
+     1/1: $0\start_q[0:0]
+Creating decoders for process `$paramod\input_buffers\DATA_W=s32'00000000000000000000000000001000.$proc$rtl/input_buffers.v:17$357'.
+     1/2: $0\b_mat[127:0]
+     2/2: $0\a_mat[127:0]
+Creating decoders for process `$paramod$d959c00064984aeb56aa60240f8f5bcb728e8731\array_controller.$proc$rtl/array_controller.v:45$344'.
+     1/2: $0\state[2:0]
+     2/2: $0\cycle_count[3:0]
+Creating decoders for process `$paramod$d959c00064984aeb56aa60240f8f5bcb728e8731\array_controller.$proc$rtl/array_controller.v:33$341'.
+     1/4: $4\next_state[2:0]
+     2/4: $3\next_state[2:0]
+     3/4: $2\next_state[2:0]
+     4/4: $1\next_state[2:0]
+Creating decoders for process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$262'.
+     1/2: $0\c_valid_bits[15:15]
+     2/2: $0\c_flat[511:480]
+Creating decoders for process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$259'.
+     1/2: $0\c_valid_bits[14:14]
+     2/2: $0\c_flat[479:448]
+Creating decoders for process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$256'.
+     1/2: $0\c_valid_bits[13:13]
+     2/2: $0\c_flat[447:416]
+Creating decoders for process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$253'.
+     1/2: $0\c_valid_bits[12:12]
+     2/2: $0\c_flat[415:384]
+Creating decoders for process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$250'.
+     1/2: $0\c_valid_bits[11:11]
+     2/2: $0\c_flat[383:352]
+Creating decoders for process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$247'.
+     1/2: $0\c_valid_bits[10:10]
+     2/2: $0\c_flat[351:320]
+Creating decoders for process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$244'.
+     1/2: $0\c_valid_bits[9:9]
+     2/2: $0\c_flat[319:288]
+Creating decoders for process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$241'.
+     1/2: $0\c_valid_bits[8:8]
+     2/2: $0\c_flat[287:256]
+Creating decoders for process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$238'.
+     1/2: $0\c_valid_bits[7:7]
+     2/2: $0\c_flat[255:224]
+Creating decoders for process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$235'.
+     1/2: $0\c_valid_bits[6:6]
+     2/2: $0\c_flat[223:192]
+Creating decoders for process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$232'.
+     1/2: $0\c_valid_bits[5:5]
+     2/2: $0\c_flat[191:160]
+Creating decoders for process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$229'.
+     1/2: $0\c_valid_bits[4:4]
+     2/2: $0\c_flat[159:128]
+Creating decoders for process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$226'.
+     1/2: $0\c_valid_bits[3:3]
+     2/2: $0\c_flat[127:96]
+Creating decoders for process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$223'.
+     1/2: $0\c_valid_bits[2:2]
+     2/2: $0\c_flat[95:64]
+Creating decoders for process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$220'.
+     1/2: $0\c_valid_bits[1:1]
+     2/2: $0\c_flat[63:32]
+Creating decoders for process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$217'.
+     1/2: $0\c_valid_bits[0:0]
+     2/2: $0\c_flat[31:0]
+Creating decoders for process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:53$211'.
+     1/2: $0\capture_count[4:0]
+     2/2: $0\capture_error[0:0]
+Creating decoders for process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:29$191'.
+Creating decoders for process `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element.$proc$rtl/processing_element.v:52$188'.
+     1/9: $0\result_valid[0:0]
+     2/9: $0\b_last_out[0:0]
+     3/9: $0\a_last_out[0:0]
+     4/9: $0\b_valid_out[0:0]
+     5/9: $0\a_valid_out[0:0]
+     6/9: $0\b_out[7:0]
+     7/9: $0\a_out[7:0]
+     8/9: $0\acc[31:0]
+     9/9: $0\result[31:0]
+
+11.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `$paramod$d959c00064984aeb56aa60240f8f5bcb728e8731\array_controller.\next_state' from process `$paramod$d959c00064984aeb56aa60240f8f5bcb728e8731\array_controller.$proc$rtl/array_controller.v:33$341'.
+No latch inferred for signal `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.\n' from process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:29$191'.
+No latch inferred for signal `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.\pulses' from process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:29$191'.
+
+11.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\matrix_data_interface.\start_q' using process `\matrix_data_interface.$proc$rtl/matrix_data_interface.v:21$179'.
+  created $dff cell `$procdff$622' with positive edge clock.
+Creating register for signal `$paramod\input_buffers\DATA_W=s32'00000000000000000000000000001000.\a_mat' using process `$paramod\input_buffers\DATA_W=s32'00000000000000000000000000001000.$proc$rtl/input_buffers.v:17$357'.
+  created $dff cell `$procdff$623' with positive edge clock.
+Creating register for signal `$paramod\input_buffers\DATA_W=s32'00000000000000000000000000001000.\b_mat' using process `$paramod\input_buffers\DATA_W=s32'00000000000000000000000000001000.$proc$rtl/input_buffers.v:17$357'.
+  created $dff cell `$procdff$624' with positive edge clock.
+Creating register for signal `$paramod$d959c00064984aeb56aa60240f8f5bcb728e8731\array_controller.\cycle_count' using process `$paramod$d959c00064984aeb56aa60240f8f5bcb728e8731\array_controller.$proc$rtl/array_controller.v:45$344'.
+  created $dff cell `$procdff$625' with positive edge clock.
+Creating register for signal `$paramod$d959c00064984aeb56aa60240f8f5bcb728e8731\array_controller.\state' using process `$paramod$d959c00064984aeb56aa60240f8f5bcb728e8731\array_controller.$proc$rtl/array_controller.v:45$344'.
+  created $dff cell `$procdff$626' with positive edge clock.
+Creating register for signal `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.\c_flat [511:480]' using process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$262'.
+  created $dff cell `$procdff$627' with positive edge clock.
+Creating register for signal `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.\c_valid_bits [15]' using process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$262'.
+  created $dff cell `$procdff$628' with positive edge clock.
+Creating register for signal `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.\c_flat [479:448]' using process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$259'.
+  created $dff cell `$procdff$629' with positive edge clock.
+Creating register for signal `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.\c_valid_bits [14]' using process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$259'.
+  created $dff cell `$procdff$630' with positive edge clock.
+Creating register for signal `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.\c_flat [447:416]' using process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$256'.
+  created $dff cell `$procdff$631' with positive edge clock.
+Creating register for signal `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.\c_valid_bits [13]' using process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$256'.
+  created $dff cell `$procdff$632' with positive edge clock.
+Creating register for signal `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.\c_flat [415:384]' using process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$253'.
+  created $dff cell `$procdff$633' with positive edge clock.
+Creating register for signal `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.\c_valid_bits [12]' using process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$253'.
+  created $dff cell `$procdff$634' with positive edge clock.
+Creating register for signal `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.\c_flat [383:352]' using process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$250'.
+  created $dff cell `$procdff$635' with positive edge clock.
+Creating register for signal `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.\c_valid_bits [11]' using process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$250'.
+  created $dff cell `$procdff$636' with positive edge clock.
+Creating register for signal `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.\c_flat [351:320]' using process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$247'.
+  created $dff cell `$procdff$637' with positive edge clock.
+Creating register for signal `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.\c_valid_bits [10]' using process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$247'.
+  created $dff cell `$procdff$638' with positive edge clock.
+Creating register for signal `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.\c_flat [319:288]' using process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$244'.
+  created $dff cell `$procdff$639' with positive edge clock.
+Creating register for signal `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.\c_valid_bits [9]' using process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$244'.
+  created $dff cell `$procdff$640' with positive edge clock.
+Creating register for signal `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.\c_flat [287:256]' using process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$241'.
+  created $dff cell `$procdff$641' with positive edge clock.
+Creating register for signal `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.\c_valid_bits [8]' using process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$241'.
+  created $dff cell `$procdff$642' with positive edge clock.
+Creating register for signal `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.\c_flat [255:224]' using process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$238'.
+  created $dff cell `$procdff$643' with positive edge clock.
+Creating register for signal `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.\c_valid_bits [7]' using process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$238'.
+  created $dff cell `$procdff$644' with positive edge clock.
+Creating register for signal `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.\c_flat [223:192]' using process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$235'.
+  created $dff cell `$procdff$645' with positive edge clock.
+Creating register for signal `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.\c_valid_bits [6]' using process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$235'.
+  created $dff cell `$procdff$646' with positive edge clock.
+Creating register for signal `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.\c_flat [191:160]' using process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$232'.
+  created $dff cell `$procdff$647' with positive edge clock.
+Creating register for signal `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.\c_valid_bits [5]' using process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$232'.
+  created $dff cell `$procdff$648' with positive edge clock.
+Creating register for signal `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.\c_flat [159:128]' using process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$229'.
+  created $dff cell `$procdff$649' with positive edge clock.
+Creating register for signal `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.\c_valid_bits [4]' using process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$229'.
+  created $dff cell `$procdff$650' with positive edge clock.
+Creating register for signal `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.\c_flat [127:96]' using process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$226'.
+  created $dff cell `$procdff$651' with positive edge clock.
+Creating register for signal `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.\c_valid_bits [3]' using process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$226'.
+  created $dff cell `$procdff$652' with positive edge clock.
+Creating register for signal `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.\c_flat [95:64]' using process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$223'.
+  created $dff cell `$procdff$653' with positive edge clock.
+Creating register for signal `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.\c_valid_bits [2]' using process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$223'.
+  created $dff cell `$procdff$654' with positive edge clock.
+Creating register for signal `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.\c_flat [63:32]' using process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$220'.
+  created $dff cell `$procdff$655' with positive edge clock.
+Creating register for signal `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.\c_valid_bits [1]' using process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$220'.
+  created $dff cell `$procdff$656' with positive edge clock.
+Creating register for signal `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.\c_flat [31:0]' using process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$217'.
+  created $dff cell `$procdff$657' with positive edge clock.
+Creating register for signal `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.\c_valid_bits [0]' using process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$217'.
+  created $dff cell `$procdff$658' with positive edge clock.
+Creating register for signal `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.\capture_count' using process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:53$211'.
+  created $dff cell `$procdff$659' with positive edge clock.
+Creating register for signal `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.\capture_error' using process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:53$211'.
+  created $dff cell `$procdff$660' with positive edge clock.
+Creating register for signal `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element.\a_out' using process `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element.$proc$rtl/processing_element.v:52$188'.
+  created $dff cell `$procdff$661' with positive edge clock.
+Creating register for signal `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element.\b_out' using process `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element.$proc$rtl/processing_element.v:52$188'.
+  created $dff cell `$procdff$662' with positive edge clock.
+Creating register for signal `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element.\a_valid_out' using process `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element.$proc$rtl/processing_element.v:52$188'.
+  created $dff cell `$procdff$663' with positive edge clock.
+Creating register for signal `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element.\b_valid_out' using process `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element.$proc$rtl/processing_element.v:52$188'.
+  created $dff cell `$procdff$664' with positive edge clock.
+Creating register for signal `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element.\a_last_out' using process `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element.$proc$rtl/processing_element.v:52$188'.
+  created $dff cell `$procdff$665' with positive edge clock.
+Creating register for signal `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element.\b_last_out' using process `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element.$proc$rtl/processing_element.v:52$188'.
+  created $dff cell `$procdff$666' with positive edge clock.
+Creating register for signal `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element.\result' using process `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element.$proc$rtl/processing_element.v:52$188'.
+  created $dff cell `$procdff$667' with positive edge clock.
+Creating register for signal `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element.\result_valid' using process `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element.$proc$rtl/processing_element.v:52$188'.
+  created $dff cell `$procdff$668' with positive edge clock.
+Creating register for signal `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element.\acc' using process `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element.$proc$rtl/processing_element.v:52$188'.
+  created $dff cell `$procdff$669' with positive edge clock.
+
+11.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+11.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\matrix_data_interface.$proc$rtl/matrix_data_interface.v:21$179'.
+Removing empty process `matrix_data_interface.$proc$rtl/matrix_data_interface.v:21$179'.
+Found and cleaned up 2 empty switches in `$paramod\input_buffers\DATA_W=s32'00000000000000000000000000001000.$proc$rtl/input_buffers.v:17$357'.
+Removing empty process `$paramod\input_buffers\DATA_W=s32'00000000000000000000000000001000.$proc$rtl/input_buffers.v:17$357'.
+Found and cleaned up 3 empty switches in `$paramod$d959c00064984aeb56aa60240f8f5bcb728e8731\array_controller.$proc$rtl/array_controller.v:45$344'.
+Removing empty process `$paramod$d959c00064984aeb56aa60240f8f5bcb728e8731\array_controller.$proc$rtl/array_controller.v:45$344'.
+Found and cleaned up 4 empty switches in `$paramod$d959c00064984aeb56aa60240f8f5bcb728e8731\array_controller.$proc$rtl/array_controller.v:33$341'.
+Removing empty process `$paramod$d959c00064984aeb56aa60240f8f5bcb728e8731\array_controller.$proc$rtl/array_controller.v:33$341'.
+Found and cleaned up 2 empty switches in `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$262'.
+Removing empty process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$262'.
+Found and cleaned up 2 empty switches in `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$259'.
+Removing empty process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$259'.
+Found and cleaned up 2 empty switches in `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$256'.
+Removing empty process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$256'.
+Found and cleaned up 2 empty switches in `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$253'.
+Removing empty process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$253'.
+Found and cleaned up 2 empty switches in `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$250'.
+Removing empty process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$250'.
+Found and cleaned up 2 empty switches in `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$247'.
+Removing empty process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$247'.
+Found and cleaned up 2 empty switches in `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$244'.
+Removing empty process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$244'.
+Found and cleaned up 2 empty switches in `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$241'.
+Removing empty process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$241'.
+Found and cleaned up 2 empty switches in `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$238'.
+Removing empty process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$238'.
+Found and cleaned up 2 empty switches in `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$235'.
+Removing empty process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$235'.
+Found and cleaned up 2 empty switches in `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$232'.
+Removing empty process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$232'.
+Found and cleaned up 2 empty switches in `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$229'.
+Removing empty process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$229'.
+Found and cleaned up 2 empty switches in `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$226'.
+Removing empty process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$226'.
+Found and cleaned up 2 empty switches in `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$223'.
+Removing empty process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$223'.
+Found and cleaned up 2 empty switches in `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$220'.
+Removing empty process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$220'.
+Found and cleaned up 2 empty switches in `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$217'.
+Removing empty process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:41$217'.
+Found and cleaned up 2 empty switches in `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:53$211'.
+Removing empty process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:53$211'.
+Removing empty process `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.$proc$rtl/output_buffer.v:29$191'.
+Found and cleaned up 3 empty switches in `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element.$proc$rtl/processing_element.v:52$188'.
+Removing empty process `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element.$proc$rtl/processing_element.v:52$188'.
+Cleaned up 47 empty switches.
+
+11.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axivex_top.
+Optimizing module matrix_data_interface.
+<suppressed ~1 debug messages>
+Optimizing module $paramod\input_buffers\DATA_W=s32'00000000000000000000000000001000.
+<suppressed ~2 debug messages>
+Optimizing module $paramod$d959c00064984aeb56aa60240f8f5bcb728e8731\array_controller.
+<suppressed ~4 debug messages>
+Optimizing module $paramod$44cd147fb91e779aa0509036dc04b2306d3a3cfa\skew_scheduler.
+Optimizing module $paramod$174639793641f67d9f356196e99aa2188f4235c1\systolic_array_4x4.
+Optimizing module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.
+Optimizing module $paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element.
+Optimizing module $paramod$174639793641f67d9f356196e99aa2188f4235c1\mac_unit.
+
+12. Executing OPT pass (performing simple optimizations).
+
+12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axivex_top.
+Optimizing module matrix_data_interface.
+Optimizing module $paramod\input_buffers\DATA_W=s32'00000000000000000000000000001000.
+Optimizing module $paramod$d959c00064984aeb56aa60240f8f5bcb728e8731\array_controller.
+Optimizing module $paramod$44cd147fb91e779aa0509036dc04b2306d3a3cfa\skew_scheduler.
+<suppressed ~34 debug messages>
+Optimizing module $paramod$174639793641f67d9f356196e99aa2188f4235c1\systolic_array_4x4.
+Optimizing module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.
+<suppressed ~1 debug messages>
+Optimizing module $paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element.
+Optimizing module $paramod$174639793641f67d9f356196e99aa2188f4235c1\mac_unit.
+
+12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axivex_top'.
+Finding identical cells in module `\matrix_data_interface'.
+Finding identical cells in module `$paramod\input_buffers\DATA_W=s32'00000000000000000000000000001000'.
+Finding identical cells in module `$paramod$d959c00064984aeb56aa60240f8f5bcb728e8731\array_controller'.
+<suppressed ~39 debug messages>
+Finding identical cells in module `$paramod$44cd147fb91e779aa0509036dc04b2306d3a3cfa\skew_scheduler'.
+<suppressed ~24 debug messages>
+Finding identical cells in module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\systolic_array_4x4'.
+Finding identical cells in module `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000'.
+<suppressed ~96 debug messages>
+Finding identical cells in module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element'.
+Finding identical cells in module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\mac_unit'.
+Removed a total of 53 cells.
+
+12.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \axivex_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \matrix_data_interface..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\input_buffers\DATA_W=s32'00000000000000000000000000001000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$d959c00064984aeb56aa60240f8f5bcb728e8731\array_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$390.
+    dead port 2/2 on $mux $procmux$408.
+    dead port 2/2 on $mux $procmux$398.
+Running muxtree optimizer on module $paramod$44cd147fb91e779aa0509036dc04b2306d3a3cfa\skew_scheduler..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$174639793641f67d9f356196e99aa2188f4235c1\systolic_array_4x4..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$174639793641f67d9f356196e99aa2188f4235c1\mac_unit..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 3 multiplexer ports.
+<suppressed ~56 debug messages>
+
+12.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \axivex_top.
+  Optimizing cells in module \matrix_data_interface.
+  Optimizing cells in module $paramod\input_buffers\DATA_W=s32'00000000000000000000000000001000.
+  Optimizing cells in module $paramod$d959c00064984aeb56aa60240f8f5bcb728e8731\array_controller.
+  Optimizing cells in module $paramod$44cd147fb91e779aa0509036dc04b2306d3a3cfa\skew_scheduler.
+  Optimizing cells in module $paramod$174639793641f67d9f356196e99aa2188f4235c1\systolic_array_4x4.
+  Optimizing cells in module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.
+  Optimizing cells in module $paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element.
+  Optimizing cells in module $paramod$174639793641f67d9f356196e99aa2188f4235c1\mac_unit.
+Performed a total of 0 changes.
+
+12.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axivex_top'.
+Finding identical cells in module `\matrix_data_interface'.
+Finding identical cells in module `$paramod\input_buffers\DATA_W=s32'00000000000000000000000000001000'.
+Finding identical cells in module `$paramod$d959c00064984aeb56aa60240f8f5bcb728e8731\array_controller'.
+Finding identical cells in module `$paramod$44cd147fb91e779aa0509036dc04b2306d3a3cfa\skew_scheduler'.
+Finding identical cells in module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\systolic_array_4x4'.
+Finding identical cells in module `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000'.
+Finding identical cells in module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element'.
+Finding identical cells in module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\mac_unit'.
+Removed a total of 0 cells.
+
+12.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$622 ($dff) from module matrix_data_interface (D = \start, Q = \start_q, rval = 1'0).
+Adding SRST signal on $procdff$623 ($dff) from module $paramod\input_buffers\DATA_W=s32'00000000000000000000000000001000 (D = $procmux$367_Y, Q = \a_mat, rval = 128'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$671 ($sdff) from module $paramod\input_buffers\DATA_W=s32'00000000000000000000000000001000 (D = \a_flat_in, Q = \a_mat).
+Adding SRST signal on $procdff$624 ($dff) from module $paramod\input_buffers\DATA_W=s32'00000000000000000000000000001000 (D = $procmux$362_Y, Q = \b_mat, rval = 128'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$673 ($sdff) from module $paramod\input_buffers\DATA_W=s32'00000000000000000000000000001000 (D = \b_flat_in, Q = \b_mat).
+Adding SRST signal on $procdff$625 ($dff) from module $paramod$d959c00064984aeb56aa60240f8f5bcb728e8731\array_controller (D = $procmux$378_Y, Q = \cycle_count, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:266:slice$675 ($sdff) from module $paramod$d959c00064984aeb56aa60240f8f5bcb728e8731\array_controller (D = $procmux$378_Y, Q = \cycle_count).
+Adding SRST signal on $procdff$626 ($dff) from module $paramod$d959c00064984aeb56aa60240f8f5bcb728e8731\array_controller (D = \next_state, Q = \state, rval = 3'000).
+Adding SRST signal on $procdff$645 ($dff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = $procmux$512_Y, Q = \c_flat [223:192], rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$684 ($sdff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = \result_flat [223:192], Q = \c_flat [223:192]).
+Adding SRST signal on $procdff$629 ($dff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = $procmux$432_Y, Q = \c_flat [479:448], rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$686 ($sdff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = \result_flat [479:448], Q = \c_flat [479:448]).
+Adding SRST signal on $procdff$646 ($dff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = $procmux$507_Y, Q = \c_valid_bits [6], rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$688 ($sdff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = 1'1, Q = \c_valid_bits [6]).
+Adding SRST signal on $procdff$630 ($dff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = $procmux$427_Y, Q = \c_valid_bits [14], rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$690 ($sdff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = 1'1, Q = \c_valid_bits [14]).
+Adding SRST signal on $procdff$647 ($dff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = $procmux$522_Y, Q = \c_flat [191:160], rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$692 ($sdff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = \result_flat [191:160], Q = \c_flat [191:160]).
+Adding SRST signal on $procdff$631 ($dff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = $procmux$442_Y, Q = \c_flat [447:416], rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$694 ($sdff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = \result_flat [447:416], Q = \c_flat [447:416]).
+Adding SRST signal on $procdff$648 ($dff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = $procmux$517_Y, Q = \c_valid_bits [5], rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$696 ($sdff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = 1'1, Q = \c_valid_bits [5]).
+Adding SRST signal on $procdff$632 ($dff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = $procmux$437_Y, Q = \c_valid_bits [13], rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$698 ($sdff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = 1'1, Q = \c_valid_bits [13]).
+Adding SRST signal on $procdff$649 ($dff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = $procmux$532_Y, Q = \c_flat [159:128], rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$700 ($sdff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = \result_flat [159:128], Q = \c_flat [159:128]).
+Adding SRST signal on $procdff$633 ($dff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = $procmux$452_Y, Q = \c_flat [415:384], rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$702 ($sdff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = \result_flat [415:384], Q = \c_flat [415:384]).
+Adding SRST signal on $procdff$650 ($dff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = $procmux$527_Y, Q = \c_valid_bits [4], rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$704 ($sdff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = 1'1, Q = \c_valid_bits [4]).
+Adding SRST signal on $procdff$634 ($dff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = $procmux$447_Y, Q = \c_valid_bits [12], rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$706 ($sdff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = 1'1, Q = \c_valid_bits [12]).
+Adding SRST signal on $procdff$651 ($dff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = $procmux$542_Y, Q = \c_flat [127:96], rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$708 ($sdff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = \result_flat [127:96], Q = \c_flat [127:96]).
+Adding SRST signal on $procdff$635 ($dff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = $procmux$462_Y, Q = \c_flat [383:352], rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$710 ($sdff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = \result_flat [383:352], Q = \c_flat [383:352]).
+Adding SRST signal on $procdff$652 ($dff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = $procmux$537_Y, Q = \c_valid_bits [3], rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$712 ($sdff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = 1'1, Q = \c_valid_bits [3]).
+Adding SRST signal on $procdff$636 ($dff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = $procmux$457_Y, Q = \c_valid_bits [11], rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$714 ($sdff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = 1'1, Q = \c_valid_bits [11]).
+Adding SRST signal on $procdff$653 ($dff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = $procmux$552_Y, Q = \c_flat [95:64], rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$716 ($sdff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = \result_flat [95:64], Q = \c_flat [95:64]).
+Adding SRST signal on $procdff$637 ($dff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = $procmux$472_Y, Q = \c_flat [351:320], rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$718 ($sdff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = \result_flat [351:320], Q = \c_flat [351:320]).
+Adding SRST signal on $procdff$654 ($dff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = $procmux$547_Y, Q = \c_valid_bits [2], rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$720 ($sdff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = 1'1, Q = \c_valid_bits [2]).
+Adding SRST signal on $procdff$638 ($dff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = $procmux$467_Y, Q = \c_valid_bits [10], rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$722 ($sdff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = 1'1, Q = \c_valid_bits [10]).
+Adding SRST signal on $procdff$655 ($dff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = $procmux$562_Y, Q = \c_flat [63:32], rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$724 ($sdff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = \result_flat [63:32], Q = \c_flat [63:32]).
+Adding SRST signal on $procdff$639 ($dff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = $procmux$482_Y, Q = \c_flat [319:288], rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$726 ($sdff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = \result_flat [319:288], Q = \c_flat [319:288]).
+Adding SRST signal on $procdff$656 ($dff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = $procmux$557_Y, Q = \c_valid_bits [1], rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$728 ($sdff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = 1'1, Q = \c_valid_bits [1]).
+Adding SRST signal on $procdff$640 ($dff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = $procmux$477_Y, Q = \c_valid_bits [9], rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$730 ($sdff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = 1'1, Q = \c_valid_bits [9]).
+Adding SRST signal on $procdff$657 ($dff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = $procmux$572_Y, Q = \c_flat [31:0], rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$732 ($sdff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = \result_flat [31:0], Q = \c_flat [31:0]).
+Adding SRST signal on $procdff$641 ($dff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = $procmux$492_Y, Q = \c_flat [287:256], rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$734 ($sdff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = \result_flat [287:256], Q = \c_flat [287:256]).
+Adding SRST signal on $procdff$658 ($dff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = $procmux$567_Y, Q = \c_valid_bits [0], rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$736 ($sdff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = 1'1, Q = \c_valid_bits [0]).
+Adding SRST signal on $procdff$642 ($dff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = $procmux$487_Y, Q = \c_valid_bits [8], rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$738 ($sdff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = 1'1, Q = \c_valid_bits [8]).
+Adding SRST signal on $procdff$659 ($dff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = $add$rtl/output_buffer.v:58$214_Y, Q = \capture_count, rval = 5'00000).
+Adding SRST signal on $procdff$643 ($dff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = $procmux$502_Y, Q = \c_flat [255:224], rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$741 ($sdff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = \result_flat [255:224], Q = \c_flat [255:224]).
+Adding SRST signal on $procdff$660 ($dff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = $procmux$580_Y, Q = \capture_error, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$743 ($sdff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = 1'1, Q = \capture_error).
+Adding SRST signal on $procdff$644 ($dff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = $procmux$497_Y, Q = \c_valid_bits [7], rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$745 ($sdff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = 1'1, Q = \c_valid_bits [7]).
+Adding SRST signal on $procdff$627 ($dff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = $procmux$422_Y, Q = \c_flat [511:480], rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$747 ($sdff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = \result_flat [511:480], Q = \c_flat [511:480]).
+Adding SRST signal on $procdff$628 ($dff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = $procmux$417_Y, Q = \c_valid_bits [15], rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$749 ($sdff) from module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 (D = 1'1, Q = \c_valid_bits [15]).
+Adding SRST signal on $procdff$661 ($dff) from module $paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element (D = \a_in, Q = \a_out, rval = 8'00000000).
+Adding SRST signal on $procdff$662 ($dff) from module $paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element (D = \b_in, Q = \b_out, rval = 8'00000000).
+Adding SRST signal on $procdff$663 ($dff) from module $paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element (D = \a_valid_in, Q = \a_valid_out, rval = 1'0).
+Adding SRST signal on $procdff$664 ($dff) from module $paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element (D = \b_valid_in, Q = \b_valid_out, rval = 1'0).
+Adding SRST signal on $procdff$665 ($dff) from module $paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element (D = \a_last_in, Q = \a_last_out, rval = 1'0).
+Adding SRST signal on $procdff$666 ($dff) from module $paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element (D = \b_last_in, Q = \b_last_out, rval = 1'0).
+Adding SRST signal on $procdff$667 ($dff) from module $paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element (D = $procmux$617_Y, Q = \result, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$757 ($sdff) from module $paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element (D = \acc_next, Q = \result).
+Adding SRST signal on $procdff$668 ($dff) from module $paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element (D = $procmux$585_Y, Q = \result_valid, rval = 1'0).
+Adding SRST signal on $procdff$669 ($dff) from module $paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element (D = $procmux$610_Y, Q = \acc, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$766 ($sdff) from module $paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element (D = \acc_next, Q = \acc).
+
+12.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axivex_top..
+Finding unused cells or wires in module \matrix_data_interface..
+Finding unused cells or wires in module $paramod\input_buffers\DATA_W=s32'00000000000000000000000000001000..
+Finding unused cells or wires in module $paramod$d959c00064984aeb56aa60240f8f5bcb728e8731\array_controller..
+Finding unused cells or wires in module $paramod$44cd147fb91e779aa0509036dc04b2306d3a3cfa\skew_scheduler..
+Finding unused cells or wires in module $paramod$174639793641f67d9f356196e99aa2188f4235c1\systolic_array_4x4..
+Finding unused cells or wires in module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module $paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element..
+Finding unused cells or wires in module $paramod$174639793641f67d9f356196e99aa2188f4235c1\mac_unit..
+Removed 90 unused cells and 355 unused wires.
+<suppressed ~108 debug messages>
+
+12.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$174639793641f67d9f356196e99aa2188f4235c1\mac_unit.
+Optimizing module $paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element.
+Optimizing module $paramod$174639793641f67d9f356196e99aa2188f4235c1\systolic_array_4x4.
+Optimizing module $paramod$44cd147fb91e779aa0509036dc04b2306d3a3cfa\skew_scheduler.
+<suppressed ~2 debug messages>
+Optimizing module $paramod$d959c00064984aeb56aa60240f8f5bcb728e8731\array_controller.
+<suppressed ~1 debug messages>
+Optimizing module $paramod\input_buffers\DATA_W=s32'00000000000000000000000000001000.
+Optimizing module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.
+Optimizing module axivex_top.
+Optimizing module matrix_data_interface.
+
+12.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+12.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$174639793641f67d9f356196e99aa2188f4235c1\mac_unit..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$174639793641f67d9f356196e99aa2188f4235c1\systolic_array_4x4..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$44cd147fb91e779aa0509036dc04b2306d3a3cfa\skew_scheduler..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$d959c00064984aeb56aa60240f8f5bcb728e8731\array_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\input_buffers\DATA_W=s32'00000000000000000000000000001000..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \axivex_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \matrix_data_interface..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~11 debug messages>
+
+12.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod$174639793641f67d9f356196e99aa2188f4235c1\mac_unit.
+  Optimizing cells in module $paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element.
+  Optimizing cells in module $paramod$174639793641f67d9f356196e99aa2188f4235c1\systolic_array_4x4.
+  Optimizing cells in module $paramod$44cd147fb91e779aa0509036dc04b2306d3a3cfa\skew_scheduler.
+  Optimizing cells in module $paramod$d959c00064984aeb56aa60240f8f5bcb728e8731\array_controller.
+  Optimizing cells in module $paramod\input_buffers\DATA_W=s32'00000000000000000000000000001000.
+  Optimizing cells in module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.
+  Optimizing cells in module \axivex_top.
+  Optimizing cells in module \matrix_data_interface.
+Performed a total of 0 changes.
+
+12.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\mac_unit'.
+Finding identical cells in module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element'.
+Finding identical cells in module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\systolic_array_4x4'.
+Finding identical cells in module `$paramod$44cd147fb91e779aa0509036dc04b2306d3a3cfa\skew_scheduler'.
+Finding identical cells in module `$paramod$d959c00064984aeb56aa60240f8f5bcb728e8731\array_controller'.
+Finding identical cells in module `$paramod\input_buffers\DATA_W=s32'00000000000000000000000000001000'.
+Finding identical cells in module `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000'.
+Finding identical cells in module `\axivex_top'.
+Finding identical cells in module `\matrix_data_interface'.
+Removed a total of 0 cells.
+
+12.13. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $auto$ff.cc:266:slice$683 ($sdff) from module $paramod$d959c00064984aeb56aa60240f8f5bcb728e8731\array_controller (D = \next_state, Q = \state).
+
+12.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$174639793641f67d9f356196e99aa2188f4235c1\mac_unit..
+Finding unused cells or wires in module $paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element..
+Finding unused cells or wires in module $paramod$174639793641f67d9f356196e99aa2188f4235c1\systolic_array_4x4..
+Finding unused cells or wires in module $paramod$44cd147fb91e779aa0509036dc04b2306d3a3cfa\skew_scheduler..
+Finding unused cells or wires in module $paramod$d959c00064984aeb56aa60240f8f5bcb728e8731\array_controller..
+Finding unused cells or wires in module $paramod\input_buffers\DATA_W=s32'00000000000000000000000000001000..
+Finding unused cells or wires in module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \axivex_top..
+Finding unused cells or wires in module \matrix_data_interface..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+12.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$174639793641f67d9f356196e99aa2188f4235c1\mac_unit.
+Optimizing module $paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element.
+Optimizing module $paramod$174639793641f67d9f356196e99aa2188f4235c1\systolic_array_4x4.
+Optimizing module $paramod$44cd147fb91e779aa0509036dc04b2306d3a3cfa\skew_scheduler.
+Optimizing module $paramod$d959c00064984aeb56aa60240f8f5bcb728e8731\array_controller.
+Optimizing module $paramod\input_buffers\DATA_W=s32'00000000000000000000000000001000.
+Optimizing module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.
+Optimizing module axivex_top.
+Optimizing module matrix_data_interface.
+
+12.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+12.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$174639793641f67d9f356196e99aa2188f4235c1\mac_unit..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$174639793641f67d9f356196e99aa2188f4235c1\systolic_array_4x4..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$44cd147fb91e779aa0509036dc04b2306d3a3cfa\skew_scheduler..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$d959c00064984aeb56aa60240f8f5bcb728e8731\array_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\input_buffers\DATA_W=s32'00000000000000000000000000001000..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \axivex_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \matrix_data_interface..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~11 debug messages>
+
+12.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod$174639793641f67d9f356196e99aa2188f4235c1\mac_unit.
+  Optimizing cells in module $paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element.
+  Optimizing cells in module $paramod$174639793641f67d9f356196e99aa2188f4235c1\systolic_array_4x4.
+  Optimizing cells in module $paramod$44cd147fb91e779aa0509036dc04b2306d3a3cfa\skew_scheduler.
+  Optimizing cells in module $paramod$d959c00064984aeb56aa60240f8f5bcb728e8731\array_controller.
+  Optimizing cells in module $paramod\input_buffers\DATA_W=s32'00000000000000000000000000001000.
+  Optimizing cells in module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.
+  Optimizing cells in module \axivex_top.
+  Optimizing cells in module \matrix_data_interface.
+Performed a total of 0 changes.
+
+12.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\mac_unit'.
+Finding identical cells in module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element'.
+Finding identical cells in module `$paramod$174639793641f67d9f356196e99aa2188f4235c1\systolic_array_4x4'.
+Finding identical cells in module `$paramod$44cd147fb91e779aa0509036dc04b2306d3a3cfa\skew_scheduler'.
+Finding identical cells in module `$paramod$d959c00064984aeb56aa60240f8f5bcb728e8731\array_controller'.
+Finding identical cells in module `$paramod\input_buffers\DATA_W=s32'00000000000000000000000000001000'.
+Finding identical cells in module `$paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000'.
+Finding identical cells in module `\axivex_top'.
+Finding identical cells in module `\matrix_data_interface'.
+Removed a total of 0 cells.
+
+12.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$174639793641f67d9f356196e99aa2188f4235c1\mac_unit..
+Finding unused cells or wires in module $paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element..
+Finding unused cells or wires in module $paramod$174639793641f67d9f356196e99aa2188f4235c1\systolic_array_4x4..
+Finding unused cells or wires in module $paramod$44cd147fb91e779aa0509036dc04b2306d3a3cfa\skew_scheduler..
+Finding unused cells or wires in module $paramod$d959c00064984aeb56aa60240f8f5bcb728e8731\array_controller..
+Finding unused cells or wires in module $paramod\input_buffers\DATA_W=s32'00000000000000000000000000001000..
+Finding unused cells or wires in module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \axivex_top..
+Finding unused cells or wires in module \matrix_data_interface..
+
+12.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$174639793641f67d9f356196e99aa2188f4235c1\mac_unit.
+Optimizing module $paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element.
+Optimizing module $paramod$174639793641f67d9f356196e99aa2188f4235c1\systolic_array_4x4.
+Optimizing module $paramod$44cd147fb91e779aa0509036dc04b2306d3a3cfa\skew_scheduler.
+Optimizing module $paramod$d959c00064984aeb56aa60240f8f5bcb728e8731\array_controller.
+Optimizing module $paramod\input_buffers\DATA_W=s32'00000000000000000000000000001000.
+Optimizing module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.
+Optimizing module axivex_top.
+Optimizing module matrix_data_interface.
+
+12.23. Finished OPT passes. (There is nothing left to do.)
+
+13. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod$174639793641f67d9f356196e99aa2188f4235c1\mac_unit...
+Checking module $paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element...
+Checking module $paramod$174639793641f67d9f356196e99aa2188f4235c1\systolic_array_4x4...
+Checking module $paramod$44cd147fb91e779aa0509036dc04b2306d3a3cfa\skew_scheduler...
+Checking module $paramod$d959c00064984aeb56aa60240f8f5bcb728e8731\array_controller...
+Checking module $paramod\input_buffers\DATA_W=s32'00000000000000000000000000001000...
+Checking module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000...
+Checking module axivex_top...
+Checking module matrix_data_interface...
+Found and reported 0 problems.
+
+14. Printing statistics.
+
+=== $paramod$174639793641f67d9f356196e99aa2188f4235c1\mac_unit ===
+
+   Number of wires:                  6
+   Number of wire bits:            128
+   Number of public wires:           6
+   Number of public wire bits:     128
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  2
+     $add                            1
+     $mul                            1
+
+=== $paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element ===
+
+   Number of wires:                 28
+   Number of wire bits:            164
+   Number of public wires:          22
+   Number of public wire bits:     158
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 18
+     $and                            2
+     $logic_not                      1
+     $logic_or                       1
+     $mux                            1
+     $not                            1
+     $paramod$174639793641f67d9f356196e99aa2188f4235c1\mac_unit      1
+     $reduce_and                     1
+     $reduce_or                      1
+     $sdff                           7
+     $sdffe                          2
+
+=== $paramod$174639793641f67d9f356196e99aa2188f4235c1\systolic_array_4x4 ===
+
+   Number of wires:                 17
+   Number of wire bits:           1011
+   Number of public wires:          17
+   Number of public wire bits:    1011
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 16
+     $paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element     16
+
+=== $paramod$44cd147fb91e779aa0509036dc04b2306d3a3cfa\skew_scheduler ===
+
+   Number of wires:                 58
+   Number of wire bits:            787
+   Number of public wires:          38
+   Number of public wire bits:     581
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 44
+     $add                            3
+     $eq                             4
+     $logic_and                     11
+     $logic_not                      3
+     $lt                             4
+     $mux                            8
+     $shiftx                         8
+     $sub                            3
+
+=== $paramod$d959c00064984aeb56aa60240f8f5bcb728e8731\array_controller ===
+
+   Number of wires:                 30
+   Number of wire bits:             54
+   Number of public wires:          11
+   Number of public wire bits:      18
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 26
+     $add                            1
+     $eq                             5
+     $logic_not                      1
+     $mux                            5
+     $ne                             5
+     $or                             2
+     $pmux                           2
+     $reduce_and                     2
+     $reduce_bool                    1
+     $sdffe                          2
+
+=== $paramod\input_buffers\DATA_W=s32'00000000000000000000000000001000 ===
+
+   Number of wires:                  7
+   Number of wire bits:            515
+   Number of public wires:           7
+   Number of public wire bits:     515
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  2
+     $sdffe                          2
+
+=== $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000 ===
+
+   Number of wires:                 33
+   Number of wire bits:           1214
+   Number of public wires:          13
+   Number of public wire bits:    1104
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 57
+     $add                           16
+     $and                            1
+     $logic_not                      1
+     $logic_or                       1
+     $or                             1
+     $reduce_and                     2
+     $reduce_or                      1
+     $sdff                           1
+     $sdffe                         33
+
+=== axivex_top ===
+
+   Number of wires:                 29
+   Number of wire bits:           1672
+   Number of public wires:          29
+   Number of public wire bits:    1672
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  6
+     $paramod$174639793641f67d9f356196e99aa2188f4235c1\systolic_array_4x4      1
+     $paramod$44cd147fb91e779aa0509036dc04b2306d3a3cfa\skew_scheduler      1
+     $paramod$d959c00064984aeb56aa60240f8f5bcb728e8731\array_controller      1
+     $paramod\input_buffers\DATA_W=s32'00000000000000000000000000001000      1
+     $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000      1
+     matrix_data_interface           1
+
+=== matrix_data_interface ===
+
+   Number of wires:                 10
+   Number of wire bits:             10
+   Number of public wires:           8
+   Number of public wire bits:       8
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  6
+     $and                            3
+     $not                            2
+     $sdff                           1
+
+=== design hierarchy ===
+
+   axivex_top                        1
+     $paramod$174639793641f67d9f356196e99aa2188f4235c1\systolic_array_4x4      1
+       $paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element     16
+         $paramod$174639793641f67d9f356196e99aa2188f4235c1\mac_unit      1
+     $paramod$44cd147fb91e779aa0509036dc04b2306d3a3cfa\skew_scheduler      1
+     $paramod$d959c00064984aeb56aa60240f8f5bcb728e8731\array_controller      1
+     $paramod\input_buffers\DATA_W=s32'00000000000000000000000000001000      1
+     $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000      1
+     matrix_data_interface           1
+
+   Number of wires:                728
+   Number of wire bits:           9935
+   Number of public wires:         571
+   Number of public wire bits:    9485
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                439
+     $add                           36
+     $and                           36
+     $eq                             9
+     $logic_and                     11
+     $logic_not                     21
+     $logic_or                      17
+     $lt                             4
+     $mul                           16
+     $mux                           29
+     $ne                             5
+     $not                           18
+     $or                             3
+     $pmux                           2
+     $reduce_and                    20
+     $reduce_bool                    1
+     $reduce_or                     17
+     $sdff                         114
+     $sdffe                         69
+     $shiftx                         8
+     $sub                            3
+
+15. Executing SYNTH pass.
+
+15.1. Executing HIERARCHY pass (managing design hierarchy).
+
+15.1.1. Analyzing design hierarchy..
+Top module:  \axivex_top
+Used module:     $paramod$174639793641f67d9f356196e99aa2188f4235c1\systolic_array_4x4
+Used module:         $paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element
+Used module:             $paramod$174639793641f67d9f356196e99aa2188f4235c1\mac_unit
+Used module:     $paramod$d959c00064984aeb56aa60240f8f5bcb728e8731\array_controller
+Used module:     \matrix_data_interface
+Used module:     $paramod\input_buffers\DATA_W=s32'00000000000000000000000000001000
+Used module:     $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000
+Used module:     $paramod$44cd147fb91e779aa0509036dc04b2306d3a3cfa\skew_scheduler
+
+15.1.2. Analyzing design hierarchy..
+Top module:  \axivex_top
+Used module:     $paramod$174639793641f67d9f356196e99aa2188f4235c1\systolic_array_4x4
+Used module:         $paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element
+Used module:             $paramod$174639793641f67d9f356196e99aa2188f4235c1\mac_unit
+Used module:     $paramod$d959c00064984aeb56aa60240f8f5bcb728e8731\array_controller
+Used module:     \matrix_data_interface
+Used module:     $paramod\input_buffers\DATA_W=s32'00000000000000000000000000001000
+Used module:     $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000
+Used module:     $paramod$44cd147fb91e779aa0509036dc04b2306d3a3cfa\skew_scheduler
+Removed 0 unused modules.
+
+15.2. Executing PROC pass (convert processes to netlists).
+
+15.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+15.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+15.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+15.2.4. Executing PROC_INIT pass (extract init attributes).
+
+15.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+15.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+15.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+15.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+15.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+15.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+15.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+15.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$174639793641f67d9f356196e99aa2188f4235c1\mac_unit.
+Optimizing module $paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element.
+Optimizing module $paramod$174639793641f67d9f356196e99aa2188f4235c1\systolic_array_4x4.
+Optimizing module $paramod$44cd147fb91e779aa0509036dc04b2306d3a3cfa\skew_scheduler.
+Optimizing module $paramod$d959c00064984aeb56aa60240f8f5bcb728e8731\array_controller.
+Optimizing module $paramod\input_buffers\DATA_W=s32'00000000000000000000000000001000.
+Optimizing module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.
+Optimizing module axivex_top.
+Optimizing module matrix_data_interface.
+
+15.3. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod$174639793641f67d9f356196e99aa2188f4235c1\mac_unit.
+Deleting now unused module $paramod$174639793641f67d9f356196e99aa2188f4235c1\processing_element.
+Deleting now unused module $paramod$174639793641f67d9f356196e99aa2188f4235c1\systolic_array_4x4.
+Deleting now unused module $paramod$44cd147fb91e779aa0509036dc04b2306d3a3cfa\skew_scheduler.
+Deleting now unused module $paramod$d959c00064984aeb56aa60240f8f5bcb728e8731\array_controller.
+Deleting now unused module $paramod\input_buffers\DATA_W=s32'00000000000000000000000000001000.
+Deleting now unused module $paramod\output_buffer\ACC_W=s32'00000000000000000000000000100000.
+Deleting now unused module matrix_data_interface.
+<suppressed ~23 debug messages>
+
+15.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axivex_top.
+<suppressed ~2 debug messages>
+
+15.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axivex_top..
+Removed 41 unused cells and 18 unused wires.
+<suppressed ~45 debug messages>
+
+15.6. Executing CHECK pass (checking for obvious problems).
+Checking module axivex_top...
+Found and reported 0 problems.
+
+15.7. Executing OPT pass (performing simple optimizations).
+
+15.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axivex_top.
+
+15.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axivex_top'.
+<suppressed ~255 debug messages>
+Removed a total of 85 cells.
+
+15.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \axivex_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~26 debug messages>
+
+15.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \axivex_top.
+Performed a total of 0 changes.
+
+15.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axivex_top'.
+<suppressed ~54 debug messages>
+Removed a total of 18 cells.
+
+15.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axivex_top..
+Removed 0 unused cells and 55 unused wires.
+<suppressed ~1 debug messages>
+
+15.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axivex_top.
+<suppressed ~6 debug messages>
+
+15.7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+15.7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \axivex_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~20 debug messages>
+
+15.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \axivex_top.
+    New input vector for $reduce_and cell $flatten\u_out.$reduce_and$rtl/output_buffer.v:35$208: { \u_out.c_valid_bits [15:12] \u_out.c_valid_bits [10] \u_out.c_valid_bits [6:4] \u_out.c_valid_bits [2] \u_out.c_valid_bits [0] }
+  Optimizing cells in module \axivex_top.
+Performed a total of 1 changes.
+
+15.7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axivex_top'.
+Removed a total of 0 cells.
+
+15.7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axivex_top..
+
+15.7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axivex_top.
+
+15.7.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+15.7.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \axivex_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~20 debug messages>
+
+15.7.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \axivex_top.
+Performed a total of 0 changes.
+
+15.7.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axivex_top'.
+Removed a total of 0 cells.
+
+15.7.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.7.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axivex_top..
+
+15.7.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axivex_top.
+
+15.7.23. Finished OPT passes. (There is nothing left to do.)
+
+15.8. Executing FSM pass (extract and optimize FSM).
+
+15.8.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+15.8.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+15.8.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+15.8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axivex_top..
+
+15.8.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+15.8.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+15.8.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+15.8.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+15.9. Executing OPT pass (performing simple optimizations).
+
+15.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axivex_top.
+
+15.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axivex_top'.
+Removed a total of 0 cells.
+
+15.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \axivex_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~20 debug messages>
+
+15.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \axivex_top.
+Performed a total of 0 changes.
+
+15.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axivex_top'.
+Removed a total of 0 cells.
+
+15.9.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axivex_top..
+
+15.9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axivex_top.
+
+15.9.9. Finished OPT passes. (There is nothing left to do.)
+
+15.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 28 bits (of 32) from port A of cell axivex_top.$flatten\u_sched.$add$rtl/skew_scheduler.v:38$293 ($add).
+Removed top 31 bits (of 32) from port B of cell axivex_top.$flatten\u_sched.$add$rtl/skew_scheduler.v:38$293 ($add).
+Removed top 27 bits (of 32) from port Y of cell axivex_top.$flatten\u_sched.$add$rtl/skew_scheduler.v:38$293 ($add).
+Removed top 28 bits (of 32) from port A of cell axivex_top.$flatten\u_sched.$add$rtl/skew_scheduler.v:38$312 ($add).
+Removed top 30 bits (of 32) from port B of cell axivex_top.$flatten\u_sched.$add$rtl/skew_scheduler.v:38$312 ($add).
+Removed top 27 bits (of 32) from port Y of cell axivex_top.$flatten\u_sched.$add$rtl/skew_scheduler.v:38$312 ($add).
+Removed top 28 bits (of 32) from port A of cell axivex_top.$flatten\u_sched.$add$rtl/skew_scheduler.v:38$331 ($add).
+Removed top 30 bits (of 32) from port B of cell axivex_top.$flatten\u_sched.$add$rtl/skew_scheduler.v:38$331 ($add).
+Removed top 27 bits (of 32) from port Y of cell axivex_top.$flatten\u_sched.$add$rtl/skew_scheduler.v:38$331 ($add).
+Removed top 29 bits (of 32) from port B of cell axivex_top.$flatten\u_sched.$lt$rtl/skew_scheduler.v:32$268 ($lt).
+Removed top 29 bits (of 32) from port B of cell axivex_top.$flatten\u_sched.$lt$rtl/skew_scheduler.v:32$287 ($lt).
+Removed top 29 bits (of 32) from port B of cell axivex_top.$flatten\u_sched.$lt$rtl/skew_scheduler.v:32$306 ($lt).
+Removed top 29 bits (of 32) from port B of cell axivex_top.$flatten\u_sched.$lt$rtl/skew_scheduler.v:32$325 ($lt).
+Removed top 26 bits (of 32) from port B of cell axivex_top.$flatten\u_sched.$shiftx$rtl/skew_scheduler.v:0$272 ($shiftx).
+Removed top 24 bits (of 32) from port B of cell axivex_top.$flatten\u_sched.$shiftx$rtl/skew_scheduler.v:0$277 ($shiftx).
+Removed top 26 bits (of 32) from port B of cell axivex_top.$flatten\u_sched.$shiftx$rtl/skew_scheduler.v:0$291 ($shiftx).
+Removed top 23 bits (of 32) from port B of cell axivex_top.$flatten\u_sched.$shiftx$rtl/skew_scheduler.v:0$296 ($shiftx).
+Removed top 26 bits (of 32) from port B of cell axivex_top.$flatten\u_sched.$shiftx$rtl/skew_scheduler.v:0$310 ($shiftx).
+Removed top 23 bits (of 32) from port B of cell axivex_top.$flatten\u_sched.$shiftx$rtl/skew_scheduler.v:0$315 ($shiftx).
+Removed top 26 bits (of 32) from port B of cell axivex_top.$flatten\u_sched.$shiftx$rtl/skew_scheduler.v:0$329 ($shiftx).
+Removed top 23 bits (of 32) from port B of cell axivex_top.$flatten\u_sched.$shiftx$rtl/skew_scheduler.v:0$334 ($shiftx).
+Removed top 1 bits (of 5) from port A of cell axivex_top.$flatten\u_sched.$sub$rtl/skew_scheduler.v:30$284 ($sub).
+Removed top 4 bits (of 5) from port B of cell axivex_top.$flatten\u_sched.$sub$rtl/skew_scheduler.v:30$284 ($sub).
+Removed top 1 bits (of 5) from port A of cell axivex_top.$flatten\u_sched.$sub$rtl/skew_scheduler.v:30$303 ($sub).
+Removed top 3 bits (of 5) from port B of cell axivex_top.$flatten\u_sched.$sub$rtl/skew_scheduler.v:30$303 ($sub).
+Removed top 1 bits (of 5) from port A of cell axivex_top.$flatten\u_sched.$sub$rtl/skew_scheduler.v:30$322 ($sub).
+Removed top 3 bits (of 5) from port B of cell axivex_top.$flatten\u_sched.$sub$rtl/skew_scheduler.v:30$322 ($sub).
+Removed top 1 bits (of 2) from port B of cell axivex_top.$flatten\u_ctrl.$auto$opt_dff.cc:195:make_patterns_logic$680 ($ne).
+Removed top 1 bits (of 2) from port B of cell axivex_top.$flatten\u_ctrl.$auto$opt_dff.cc:195:make_patterns_logic$770 ($ne).
+Removed top 1 bits (of 2) from port B of cell axivex_top.$flatten\u_ctrl.$auto$opt_dff.cc:195:make_patterns_logic$772 ($ne).
+Removed top 1 bits (of 3) from port B of cell axivex_top.$flatten\u_ctrl.$procmux$413_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell axivex_top.$flatten\u_ctrl.$procmux$414_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell axivex_top.$flatten\u_ctrl.$procmux$415_CMP0 ($eq).
+Removed top 2 bits (of 3) from mux cell axivex_top.$flatten\u_ctrl.$ternary$rtl/array_controller.v:40$343 ($mux).
+Removed top 16 bits (of 32) from port B of cell axivex_top.$flatten\u_array.\g_row[0].g_col[0].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185 ($add).
+Removed top 16 bits (of 32) from port B of cell axivex_top.$flatten\u_array.\g_row[0].g_col[1].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185 ($add).
+Removed top 16 bits (of 32) from port B of cell axivex_top.$flatten\u_array.\g_row[0].g_col[2].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185 ($add).
+Removed top 16 bits (of 32) from port B of cell axivex_top.$flatten\u_array.\g_row[0].g_col[3].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185 ($add).
+Removed top 16 bits (of 32) from port B of cell axivex_top.$flatten\u_array.\g_row[1].g_col[0].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185 ($add).
+Removed top 16 bits (of 32) from port B of cell axivex_top.$flatten\u_array.\g_row[1].g_col[1].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185 ($add).
+Removed top 16 bits (of 32) from port B of cell axivex_top.$flatten\u_array.\g_row[1].g_col[2].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185 ($add).
+Removed top 16 bits (of 32) from port B of cell axivex_top.$flatten\u_array.\g_row[1].g_col[3].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185 ($add).
+Removed top 16 bits (of 32) from port B of cell axivex_top.$flatten\u_array.\g_row[2].g_col[0].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185 ($add).
+Removed top 16 bits (of 32) from port B of cell axivex_top.$flatten\u_array.\g_row[2].g_col[1].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185 ($add).
+Removed top 16 bits (of 32) from port B of cell axivex_top.$flatten\u_array.\g_row[2].g_col[2].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185 ($add).
+Removed top 16 bits (of 32) from port B of cell axivex_top.$flatten\u_array.\g_row[2].g_col[3].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185 ($add).
+Removed top 16 bits (of 32) from port B of cell axivex_top.$flatten\u_array.\g_row[3].g_col[0].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185 ($add).
+Removed top 16 bits (of 32) from port B of cell axivex_top.$flatten\u_array.\g_row[3].g_col[1].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185 ($add).
+Removed top 16 bits (of 32) from port B of cell axivex_top.$flatten\u_array.\g_row[3].g_col[2].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185 ($add).
+Removed top 16 bits (of 32) from port B of cell axivex_top.$flatten\u_array.\g_row[3].g_col[3].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185 ($add).
+Removed top 2 bits (of 3) from wire axivex_top.$flatten\u_ctrl.$ternary$rtl/array_controller.v:40$343_Y.
+Removed top 24 bits (of 32) from wire axivex_top.$flatten\u_sched.$add$rtl/skew_scheduler.v:0$295_Y.
+Removed top 24 bits (of 32) from wire axivex_top.$flatten\u_sched.$add$rtl/skew_scheduler.v:0$314_Y.
+Removed top 24 bits (of 32) from wire axivex_top.$flatten\u_sched.$add$rtl/skew_scheduler.v:0$333_Y.
+
+15.11. Executing PEEPOPT pass (run peephole optimizers).
+
+15.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axivex_top..
+Removed 0 unused cells and 7 unused wires.
+<suppressed ~1 debug messages>
+
+15.13. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module axivex_top:
+  creating $macc model for $flatten\u_array.\g_row[0].g_col[0].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185 ($add).
+  creating $macc model for $flatten\u_array.\g_row[0].g_col[0].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 ($mul).
+  creating $macc model for $flatten\u_array.\g_row[0].g_col[1].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185 ($add).
+  creating $macc model for $flatten\u_array.\g_row[0].g_col[1].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 ($mul).
+  creating $macc model for $flatten\u_array.\g_row[0].g_col[2].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185 ($add).
+  creating $macc model for $flatten\u_array.\g_row[0].g_col[2].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 ($mul).
+  creating $macc model for $flatten\u_array.\g_row[0].g_col[3].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185 ($add).
+  creating $macc model for $flatten\u_array.\g_row[0].g_col[3].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 ($mul).
+  creating $macc model for $flatten\u_array.\g_row[1].g_col[0].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185 ($add).
+  creating $macc model for $flatten\u_array.\g_row[1].g_col[0].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 ($mul).
+  creating $macc model for $flatten\u_array.\g_row[1].g_col[1].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185 ($add).
+  creating $macc model for $flatten\u_array.\g_row[1].g_col[1].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 ($mul).
+  creating $macc model for $flatten\u_array.\g_row[1].g_col[2].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185 ($add).
+  creating $macc model for $flatten\u_array.\g_row[1].g_col[2].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 ($mul).
+  creating $macc model for $flatten\u_array.\g_row[1].g_col[3].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185 ($add).
+  creating $macc model for $flatten\u_array.\g_row[1].g_col[3].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 ($mul).
+  creating $macc model for $flatten\u_array.\g_row[2].g_col[0].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185 ($add).
+  creating $macc model for $flatten\u_array.\g_row[2].g_col[0].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 ($mul).
+  creating $macc model for $flatten\u_array.\g_row[2].g_col[1].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185 ($add).
+  creating $macc model for $flatten\u_array.\g_row[2].g_col[1].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 ($mul).
+  creating $macc model for $flatten\u_array.\g_row[2].g_col[2].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185 ($add).
+  creating $macc model for $flatten\u_array.\g_row[2].g_col[2].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 ($mul).
+  creating $macc model for $flatten\u_array.\g_row[2].g_col[3].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185 ($add).
+  creating $macc model for $flatten\u_array.\g_row[2].g_col[3].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 ($mul).
+  creating $macc model for $flatten\u_array.\g_row[3].g_col[0].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185 ($add).
+  creating $macc model for $flatten\u_array.\g_row[3].g_col[0].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 ($mul).
+  creating $macc model for $flatten\u_array.\g_row[3].g_col[1].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185 ($add).
+  creating $macc model for $flatten\u_array.\g_row[3].g_col[1].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 ($mul).
+  creating $macc model for $flatten\u_array.\g_row[3].g_col[2].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185 ($add).
+  creating $macc model for $flatten\u_array.\g_row[3].g_col[2].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 ($mul).
+  creating $macc model for $flatten\u_array.\g_row[3].g_col[3].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185 ($add).
+  creating $macc model for $flatten\u_array.\g_row[3].g_col[3].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 ($mul).
+  creating $macc model for $flatten\u_ctrl.$add$rtl/array_controller.v:54$348 ($add).
+  creating $macc model for $flatten\u_sched.$add$rtl/skew_scheduler.v:38$293 ($add).
+  creating $macc model for $flatten\u_sched.$add$rtl/skew_scheduler.v:38$312 ($add).
+  creating $macc model for $flatten\u_sched.$add$rtl/skew_scheduler.v:38$331 ($add).
+  creating $macc model for $flatten\u_sched.$sub$rtl/skew_scheduler.v:30$284 ($sub).
+  creating $macc model for $flatten\u_sched.$sub$rtl/skew_scheduler.v:30$303 ($sub).
+  creating $macc model for $flatten\u_sched.$sub$rtl/skew_scheduler.v:30$322 ($sub).
+  merging $macc model for $flatten\u_array.\g_row[3].g_col[3].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 into $flatten\u_array.\g_row[3].g_col[3].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185.
+  merging $macc model for $flatten\u_array.\g_row[3].g_col[2].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 into $flatten\u_array.\g_row[3].g_col[2].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185.
+  merging $macc model for $flatten\u_array.\g_row[3].g_col[1].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 into $flatten\u_array.\g_row[3].g_col[1].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185.
+  merging $macc model for $flatten\u_array.\g_row[3].g_col[0].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 into $flatten\u_array.\g_row[3].g_col[0].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185.
+  merging $macc model for $flatten\u_array.\g_row[2].g_col[3].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 into $flatten\u_array.\g_row[2].g_col[3].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185.
+  merging $macc model for $flatten\u_array.\g_row[2].g_col[2].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 into $flatten\u_array.\g_row[2].g_col[2].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185.
+  merging $macc model for $flatten\u_array.\g_row[2].g_col[1].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 into $flatten\u_array.\g_row[2].g_col[1].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185.
+  merging $macc model for $flatten\u_array.\g_row[2].g_col[0].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 into $flatten\u_array.\g_row[2].g_col[0].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185.
+  merging $macc model for $flatten\u_array.\g_row[1].g_col[3].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 into $flatten\u_array.\g_row[1].g_col[3].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185.
+  merging $macc model for $flatten\u_array.\g_row[1].g_col[2].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 into $flatten\u_array.\g_row[1].g_col[2].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185.
+  merging $macc model for $flatten\u_array.\g_row[1].g_col[1].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 into $flatten\u_array.\g_row[1].g_col[1].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185.
+  merging $macc model for $flatten\u_array.\g_row[1].g_col[0].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 into $flatten\u_array.\g_row[1].g_col[0].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185.
+  merging $macc model for $flatten\u_array.\g_row[0].g_col[3].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 into $flatten\u_array.\g_row[0].g_col[3].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185.
+  merging $macc model for $flatten\u_array.\g_row[0].g_col[2].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 into $flatten\u_array.\g_row[0].g_col[2].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185.
+  merging $macc model for $flatten\u_array.\g_row[0].g_col[1].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 into $flatten\u_array.\g_row[0].g_col[1].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185.
+  merging $macc model for $flatten\u_array.\g_row[0].g_col[0].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 into $flatten\u_array.\g_row[0].g_col[0].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185.
+  creating $alu model for $macc $flatten\u_ctrl.$add$rtl/array_controller.v:54$348.
+  creating $alu model for $macc $flatten\u_sched.$add$rtl/skew_scheduler.v:38$293.
+  creating $alu model for $macc $flatten\u_sched.$add$rtl/skew_scheduler.v:38$312.
+  creating $alu model for $macc $flatten\u_sched.$add$rtl/skew_scheduler.v:38$331.
+  creating $alu model for $macc $flatten\u_sched.$sub$rtl/skew_scheduler.v:30$284.
+  creating $alu model for $macc $flatten\u_sched.$sub$rtl/skew_scheduler.v:30$303.
+  creating $alu model for $macc $flatten\u_sched.$sub$rtl/skew_scheduler.v:30$322.
+  creating $macc cell for $flatten\u_array.\g_row[3].g_col[1].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185: $auto$alumacc.cc:365:replace_macc$781
+  creating $macc cell for $flatten\u_array.\g_row[1].g_col[3].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185: $auto$alumacc.cc:365:replace_macc$782
+  creating $macc cell for $flatten\u_array.\g_row[2].g_col[0].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185: $auto$alumacc.cc:365:replace_macc$783
+  creating $macc cell for $flatten\u_array.\g_row[1].g_col[2].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185: $auto$alumacc.cc:365:replace_macc$784
+  creating $macc cell for $flatten\u_array.\g_row[3].g_col[3].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185: $auto$alumacc.cc:365:replace_macc$785
+  creating $macc cell for $flatten\u_array.\g_row[1].g_col[1].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185: $auto$alumacc.cc:365:replace_macc$786
+  creating $macc cell for $flatten\u_array.\g_row[2].g_col[1].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185: $auto$alumacc.cc:365:replace_macc$787
+  creating $macc cell for $flatten\u_array.\g_row[1].g_col[0].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185: $auto$alumacc.cc:365:replace_macc$788
+  creating $macc cell for $flatten\u_array.\g_row[3].g_col[0].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185: $auto$alumacc.cc:365:replace_macc$789
+  creating $macc cell for $flatten\u_array.\g_row[0].g_col[3].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185: $auto$alumacc.cc:365:replace_macc$790
+  creating $macc cell for $flatten\u_array.\g_row[2].g_col[2].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185: $auto$alumacc.cc:365:replace_macc$791
+  creating $macc cell for $flatten\u_array.\g_row[0].g_col[2].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185: $auto$alumacc.cc:365:replace_macc$792
+  creating $macc cell for $flatten\u_array.\g_row[3].g_col[2].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185: $auto$alumacc.cc:365:replace_macc$793
+  creating $macc cell for $flatten\u_array.\g_row[0].g_col[1].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185: $auto$alumacc.cc:365:replace_macc$794
+  creating $macc cell for $flatten\u_array.\g_row[2].g_col[3].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185: $auto$alumacc.cc:365:replace_macc$795
+  creating $macc cell for $flatten\u_array.\g_row[0].g_col[0].u_pe.\u_mac.$add$rtl/mac_unit.v:23$185: $auto$alumacc.cc:365:replace_macc$796
+  creating $alu model for $flatten\u_sched.$lt$rtl/skew_scheduler.v:32$268 ($lt): new $alu
+  creating $alu model for $flatten\u_sched.$lt$rtl/skew_scheduler.v:32$287 ($lt): new $alu
+  creating $alu model for $flatten\u_sched.$lt$rtl/skew_scheduler.v:32$306 ($lt): new $alu
+  creating $alu model for $flatten\u_sched.$lt$rtl/skew_scheduler.v:32$325 ($lt): new $alu
+  creating $alu cell for $flatten\u_sched.$lt$rtl/skew_scheduler.v:32$325: $auto$alumacc.cc:485:replace_alu$801
+  creating $alu cell for $flatten\u_sched.$lt$rtl/skew_scheduler.v:32$306: $auto$alumacc.cc:485:replace_alu$812
+  creating $alu cell for $flatten\u_sched.$lt$rtl/skew_scheduler.v:32$287: $auto$alumacc.cc:485:replace_alu$823
+  creating $alu cell for $flatten\u_sched.$lt$rtl/skew_scheduler.v:32$268: $auto$alumacc.cc:485:replace_alu$834
+  creating $alu cell for $flatten\u_sched.$sub$rtl/skew_scheduler.v:30$322: $auto$alumacc.cc:485:replace_alu$845
+  creating $alu cell for $flatten\u_sched.$sub$rtl/skew_scheduler.v:30$303: $auto$alumacc.cc:485:replace_alu$848
+  creating $alu cell for $flatten\u_sched.$sub$rtl/skew_scheduler.v:30$284: $auto$alumacc.cc:485:replace_alu$851
+  creating $alu cell for $flatten\u_sched.$add$rtl/skew_scheduler.v:38$331: $auto$alumacc.cc:485:replace_alu$854
+  creating $alu cell for $flatten\u_sched.$add$rtl/skew_scheduler.v:38$312: $auto$alumacc.cc:485:replace_alu$857
+  creating $alu cell for $flatten\u_sched.$add$rtl/skew_scheduler.v:38$293: $auto$alumacc.cc:485:replace_alu$860
+  creating $alu cell for $flatten\u_ctrl.$add$rtl/array_controller.v:54$348: $auto$alumacc.cc:485:replace_alu$863
+  created 11 $alu and 16 $macc cells.
+
+15.14. Executing SHARE pass (SAT-based resource sharing).
+Found 16 cells in module axivex_top that may be considered for resource sharing.
+  Analyzing resource sharing options for $flatten\u_array.\g_row[3].g_col[3].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 ($mul):
+    Found cell that is never activated: $flatten\u_array.\g_row[3].g_col[3].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $flatten\u_array.\g_row[3].g_col[2].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 ($mul):
+    Found cell that is never activated: $flatten\u_array.\g_row[3].g_col[2].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $flatten\u_array.\g_row[3].g_col[1].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 ($mul):
+    Found cell that is never activated: $flatten\u_array.\g_row[3].g_col[1].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $flatten\u_array.\g_row[3].g_col[0].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 ($mul):
+    Found cell that is never activated: $flatten\u_array.\g_row[3].g_col[0].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $flatten\u_array.\g_row[2].g_col[3].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 ($mul):
+    Found cell that is never activated: $flatten\u_array.\g_row[2].g_col[3].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $flatten\u_array.\g_row[2].g_col[2].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 ($mul):
+    Found cell that is never activated: $flatten\u_array.\g_row[2].g_col[2].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $flatten\u_array.\g_row[2].g_col[1].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 ($mul):
+    Found cell that is never activated: $flatten\u_array.\g_row[2].g_col[1].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $flatten\u_array.\g_row[2].g_col[0].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 ($mul):
+    Found cell that is never activated: $flatten\u_array.\g_row[2].g_col[0].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $flatten\u_array.\g_row[1].g_col[3].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 ($mul):
+    Found cell that is never activated: $flatten\u_array.\g_row[1].g_col[3].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $flatten\u_array.\g_row[1].g_col[2].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 ($mul):
+    Found cell that is never activated: $flatten\u_array.\g_row[1].g_col[2].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $flatten\u_array.\g_row[1].g_col[1].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 ($mul):
+    Found cell that is never activated: $flatten\u_array.\g_row[1].g_col[1].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $flatten\u_array.\g_row[1].g_col[0].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 ($mul):
+    Found cell that is never activated: $flatten\u_array.\g_row[1].g_col[0].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $flatten\u_array.\g_row[0].g_col[3].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 ($mul):
+    Found cell that is never activated: $flatten\u_array.\g_row[0].g_col[3].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $flatten\u_array.\g_row[0].g_col[2].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 ($mul):
+    Found cell that is never activated: $flatten\u_array.\g_row[0].g_col[2].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $flatten\u_array.\g_row[0].g_col[1].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 ($mul):
+    Found cell that is never activated: $flatten\u_array.\g_row[0].g_col[1].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $flatten\u_array.\g_row[0].g_col[0].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 ($mul):
+    Found cell that is never activated: $flatten\u_array.\g_row[0].g_col[0].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184
+    Cell is never active. Sharing is pointless, we simply remove it.
+Removing 16 cells in module axivex_top:
+  Removing cell $flatten\u_array.\g_row[0].g_col[0].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 ($mul).
+  Removing cell $flatten\u_array.\g_row[0].g_col[1].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 ($mul).
+  Removing cell $flatten\u_array.\g_row[0].g_col[2].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 ($mul).
+  Removing cell $flatten\u_array.\g_row[0].g_col[3].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 ($mul).
+  Removing cell $flatten\u_array.\g_row[1].g_col[0].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 ($mul).
+  Removing cell $flatten\u_array.\g_row[1].g_col[1].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 ($mul).
+  Removing cell $flatten\u_array.\g_row[1].g_col[2].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 ($mul).
+  Removing cell $flatten\u_array.\g_row[1].g_col[3].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 ($mul).
+  Removing cell $flatten\u_array.\g_row[2].g_col[0].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 ($mul).
+  Removing cell $flatten\u_array.\g_row[2].g_col[1].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 ($mul).
+  Removing cell $flatten\u_array.\g_row[2].g_col[2].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 ($mul).
+  Removing cell $flatten\u_array.\g_row[2].g_col[3].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 ($mul).
+  Removing cell $flatten\u_array.\g_row[3].g_col[0].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 ($mul).
+  Removing cell $flatten\u_array.\g_row[3].g_col[1].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 ($mul).
+  Removing cell $flatten\u_array.\g_row[3].g_col[2].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 ($mul).
+  Removing cell $flatten\u_array.\g_row[3].g_col[3].u_pe.\u_mac.$mul$rtl/mac_unit.v:19$184 ($mul).
+
+15.15. Executing OPT pass (performing simple optimizations).
+
+15.15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axivex_top.
+
+15.15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axivex_top'.
+Removed a total of 0 cells.
+
+15.15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \axivex_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~20 debug messages>
+
+15.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \axivex_top.
+Performed a total of 0 changes.
+
+15.15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axivex_top'.
+Removed a total of 0 cells.
+
+15.15.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axivex_top..
+Removed 0 unused cells and 4 unused wires.
+<suppressed ~1 debug messages>
+
+15.15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axivex_top.
+
+15.15.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+15.15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \axivex_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~20 debug messages>
+
+15.15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \axivex_top.
+Performed a total of 0 changes.
+
+15.15.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axivex_top'.
+Removed a total of 0 cells.
+
+15.15.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axivex_top..
+
+15.15.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axivex_top.
+
+15.15.16. Finished OPT passes. (There is nothing left to do.)
+
+15.16. Executing MEMORY pass.
+
+15.16.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+15.16.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+15.16.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+15.16.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+15.16.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+15.16.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axivex_top..
+
+15.16.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+15.16.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+15.16.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axivex_top..
+
+15.16.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+15.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axivex_top..
+
+15.18. Executing OPT pass (performing simple optimizations).
+
+15.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axivex_top.
+<suppressed ~120 debug messages>
+
+15.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axivex_top'.
+Removed a total of 0 cells.
+
+15.18.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axivex_top..
+Removed 1 unused cells and 33 unused wires.
+<suppressed ~4 debug messages>
+
+15.18.5. Finished fast OPT passes.
+
+15.19. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+15.20. Executing OPT pass (performing simple optimizations).
+
+15.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axivex_top.
+
+15.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axivex_top'.
+Removed a total of 0 cells.
+
+15.20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \axivex_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~10 debug messages>
+
+15.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \axivex_top.
+    New input vector for $reduce_or cell $flatten\u_out.$reduce_or$rtl/output_buffer.v:59$216: $auto$opt_expr.cc:205:group_cell_inputs$872
+    New input vector for $reduce_and cell $flatten\u_out.$reduce_and$rtl/output_buffer.v:36$210: $auto$opt_expr.cc:205:group_cell_inputs$874
+    New ctrl vector for $pmux cell $flatten\u_ctrl.$procmux$378: $auto$opt_reduce.cc:134:opt_pmux$885
+  Optimizing cells in module \axivex_top.
+Performed a total of 3 changes.
+
+15.20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axivex_top'.
+Removed a total of 0 cells.
+
+15.20.6. Executing OPT_SHARE pass.
+
+15.20.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.20.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axivex_top..
+
+15.20.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axivex_top.
+
+15.20.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+15.20.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \axivex_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~10 debug messages>
+
+15.20.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \axivex_top.
+Performed a total of 0 changes.
+
+15.20.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axivex_top'.
+Removed a total of 0 cells.
+
+15.20.14. Executing OPT_SHARE pass.
+
+15.20.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.20.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axivex_top..
+
+15.20.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axivex_top.
+
+15.20.18. Finished OPT passes. (There is nothing left to do.)
+
+15.21. Executing TECHMAP pass (map to technology primitives).
+
+15.21.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+15.21.2. Continuing TECHMAP pass.
+Using template $paramod$8d4e0c4036550d1667645193bacf5d3d25981868\_90_alu for cells of type $alu.
+Using template $paramod$1a3a0c35c4a4896fbfd612699525c057298e72d2\_90_alu for cells of type $alu.
+Using extmapper maccmap for cells of type $macc.
+  add \u_array.g_row[3].g_col[1].u_pe.acc (32 bits, signed)
+  add \u_array.g_row[3].g_col[0].u_pe.a_out * \u_array.g_row[2].g_col[1].u_pe.b_out (8x8 bits, signed)
+Using template $paramod$32a7b7b86c07519b7537abc18e96f0331f97914d\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $logic_not.
+Using template $paramod$dde52db7035cb02b3cc5e73865788532339e3bcb\_90_alu for cells of type $alu.
+Using template $paramod$1a9b2adc0e90ccf2d22dba8d72430d10741e65ed\_90_alu for cells of type $alu.
+Using template $paramod$constmap:37b3cc4e06391b7a7ef418215dc52e2abb59f048$paramod$282e2f6c0b1116d84b8f8102ddacd7ff760b6794\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:bd4efcb2d64a3db3658306f5b047e1e123af3e8c$paramod$87abbcfdecbdda5dcdd3760a14f89d0e3f96089e\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:eb7ccd55a679a3a1576647a2bc851b33ab687d76$paramod$e8938ce0ad93bb591dc911490b624b20bb4fc843\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:e8dddc9d1b1a4c70f334d81ef31663d5541f3e0f$paramod$beea3fbc01e90da770e218f34db47bc50f033ab0\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:1daa1632030b46f399bf81403cb2cc1b819b6863$paramod$c18532bef593d206b7abb138242d63b64f060e4b\_90_shift_shiftx for cells of type $shiftx.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $or.
+Using template $paramod$56f7ce6d87f8add68ca646dc02d7695a3189f8e5\_90_pmux for cells of type $pmux.
+  add \u_array.g_row[2].g_col[3].u_pe.acc (32 bits, signed)
+  add \u_array.g_row[2].g_col[2].u_pe.a_out * \u_array.g_row[1].g_col[3].u_pe.b_out (8x8 bits, signed)
+  add \u_array.g_row[3].g_col[2].u_pe.acc (32 bits, signed)
+  add \u_array.g_row[3].g_col[1].u_pe.a_out * \u_array.g_row[2].g_col[2].u_pe.b_out (8x8 bits, signed)
+  add \u_array.g_row[2].g_col[2].u_pe.acc (32 bits, signed)
+  add \u_array.g_row[2].g_col[1].u_pe.a_out * \u_array.g_row[1].g_col[2].u_pe.b_out (8x8 bits, signed)
+  add \u_array.g_row[3].g_col[0].u_pe.acc (32 bits, signed)
+  add \u_array.g_row[3].g_col[0].u_pe.a_in * \u_array.g_row[2].g_col[0].u_pe.b_out (8x8 bits, signed)
+  add \u_array.g_row[2].g_col[1].u_pe.acc (32 bits, signed)
+  add \u_array.g_row[2].g_col[0].u_pe.a_out * \u_array.g_row[1].g_col[1].u_pe.b_out (8x8 bits, signed)
+  add \u_array.g_row[3].g_col[3].u_pe.acc (32 bits, signed)
+  add \u_array.g_row[3].g_col[2].u_pe.a_out * \u_array.g_row[2].g_col[3].u_pe.b_out (8x8 bits, signed)
+  add \u_array.g_row[2].g_col[0].u_pe.acc (32 bits, signed)
+  add \u_array.g_row[2].g_col[0].u_pe.a_in * \u_array.g_row[1].g_col[0].u_pe.b_out (8x8 bits, signed)
+  add \u_array.g_row[1].g_col[2].u_pe.acc (32 bits, signed)
+  add \u_array.g_row[1].g_col[1].u_pe.a_out * \u_array.g_row[0].g_col[2].u_pe.b_out (8x8 bits, signed)
+  add \u_array.g_row[1].g_col[0].u_pe.acc (32 bits, signed)
+  add \u_array.g_row[1].g_col[0].u_pe.a_in * \u_array.g_row[0].g_col[0].u_pe.b_out (8x8 bits, signed)
+  add \u_array.g_row[0].g_col[2].u_pe.acc (32 bits, signed)
+  add \u_array.g_row[0].g_col[1].u_pe.a_out * \u_array.g_row[0].g_col[2].u_pe.b_in (8x8 bits, signed)
+  add \u_array.g_row[0].g_col[0].u_pe.acc (32 bits, signed)
+  add \u_array.g_row[0].g_col[0].u_pe.a_in * \u_array.g_row[0].g_col[0].u_pe.b_in (8x8 bits, signed)
+  add \u_array.g_row[0].g_col[3].u_pe.acc (32 bits, signed)
+  add \u_array.g_row[0].g_col[2].u_pe.a_out * \u_array.g_row[0].g_col[3].u_pe.b_in (8x8 bits, signed)
+  add \u_array.g_row[1].g_col[3].u_pe.acc (32 bits, signed)
+  add \u_array.g_row[1].g_col[2].u_pe.a_out * \u_array.g_row[0].g_col[3].u_pe.b_out (8x8 bits, signed)
+  add \u_array.g_row[0].g_col[1].u_pe.acc (32 bits, signed)
+  add \u_array.g_row[0].g_col[0].u_pe.a_out * \u_array.g_row[0].g_col[1].u_pe.b_in (8x8 bits, signed)
+  add \u_array.g_row[1].g_col[1].u_pe.acc (32 bits, signed)
+  add \u_array.g_row[1].g_col[0].u_pe.a_out * \u_array.g_row[0].g_col[1].u_pe.b_out (8x8 bits, signed)
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100000 for cells of type $fa.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+Using template $paramod$fbc7873bff55778c0b3173955b7e4bce1d9d6834\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~5228 debug messages>
+
+15.22. Executing OPT pass (performing simple optimizations).
+
+15.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axivex_top.
+<suppressed ~8157 debug messages>
+
+15.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axivex_top'.
+<suppressed ~22731 debug messages>
+Removed a total of 7577 cells.
+
+15.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axivex_top..
+Removed 1728 unused cells and 2553 unused wires.
+<suppressed ~1729 debug messages>
+
+15.22.5. Finished fast OPT passes.
+
+15.23. Executing ABC pass (technology mapping using ABC).
+
+15.23.1. Extracting gate netlist of module `\axivex_top' to `<abc-temp-dir>/input.blif'..
+Extracted 16752 gates and 17767 wires to a netlist network with 1014 inputs and 633 outputs.
+
+15.23.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+15.23.1.2. Re-integrating ABC results.
+ABC RESULTS:               MUX cells:      194
+ABC RESULTS:               AND cells:      648
+ABC RESULTS:               NOT cells:      766
+ABC RESULTS:              NAND cells:      606
+ABC RESULTS:                OR cells:     2063
+ABC RESULTS:             ORNOT cells:      389
+ABC RESULTS:               NOR cells:     1038
+ABC RESULTS:            ANDNOT cells:     5721
+ABC RESULTS:               XOR cells:     3639
+ABC RESULTS:              XNOR cells:     2259
+ABC RESULTS:        internal signals:    16120
+ABC RESULTS:           input signals:     1014
+ABC RESULTS:          output signals:      633
+Removing temp directory.
+
+15.24. Executing OPT pass (performing simple optimizations).
+
+15.24.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axivex_top.
+<suppressed ~148 debug messages>
+
+15.24.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axivex_top'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+15.24.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+15.24.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axivex_top..
+Removed 1 unused cells and 3941 unused wires.
+<suppressed ~17 debug messages>
+
+15.24.5. Finished fast OPT passes.
+
+15.25. Executing HIERARCHY pass (managing design hierarchy).
+
+15.25.1. Analyzing design hierarchy..
+Top module:  \axivex_top
+
+15.25.2. Analyzing design hierarchy..
+Top module:  \axivex_top
+Removed 0 unused modules.
+
+15.26. Printing statistics.
+
+=== axivex_top ===
+
+   Number of wires:              17267
+   Number of wire bits:          26097
+   Number of public wires:         553
+   Number of public wire bits:    9383
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              19355
+     $_ANDNOT_                    5720
+     $_AND_                        648
+     $_MUX_                        194
+     $_NAND_                       606
+     $_NOR_                       1038
+     $_NOT_                        765
+     $_ORNOT_                      389
+     $_OR_                        2060
+     $_SDFFE_PN0P_                 263
+     $_SDFFE_PP0N_                  32
+     $_SDFFE_PP0P_                1515
+     $_SDFF_PN0_                     1
+     $_SDFF_PP0_                   226
+     $_XNOR_                      2259
+     $_XOR_                       3639
+
+15.27. Executing CHECK pass (checking for obvious problems).
+Checking module axivex_top...
+Found and reported 0 problems.
+
+16. Executing CHECK pass (checking for obvious problems).
+Checking module axivex_top...
+Found and reported 0 problems.
+
+17. Printing statistics.
+
+=== axivex_top ===
+
+   Number of wires:              17267
+   Number of wire bits:          26097
+   Number of public wires:         553
+   Number of public wire bits:    9383
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              19355
+     $_ANDNOT_                    5720
+     $_AND_                        648
+     $_MUX_                        194
+     $_NAND_                       606
+     $_NOR_                       1038
+     $_NOT_                        765
+     $_ORNOT_                      389
+     $_OR_                        2060
+     $_SDFFE_PN0P_                 263
+     $_SDFFE_PP0N_                  32
+     $_SDFFE_PP0P_                1515
+     $_SDFF_PN0_                     1
+     $_SDFF_PP0_                   226
+     $_XNOR_                      2259
+     $_XOR_                       3639
+
+18. Executing Verilog backend.
+
+18.1. Executing BMUXMAP pass.
+
+18.2. Executing DEMUXMAP pass.
+Dumping module `\axivex_top'.
+
+End of script. Logfile hash: 23f8de0c3f, CPU: user 6.47s system 0.12s, MEM: 111.36 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 22% 38x opt_expr (1 sec), 17% 1x abc (1 sec), ...

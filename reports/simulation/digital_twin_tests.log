@@ -1,0 +1,8 @@
+ ✓ src/tests/ui.test.tsx (6 tests) 967ms
+   ✓ Digital Twin UI wiring > stepping through a full job reaches DONE at cycle 13 and Results shows PASS 338ms
+
+ Test Files  2 passed (2)
+      Tests  25 passed (25)
+   Start at  23:27:14
+   Duration  3.18s (transform 372ms, setup 0ms, collect 595ms, tests 1.11s, environment 950ms, prepare 180ms)
+

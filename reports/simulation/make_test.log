@@ -1,0 +1,48 @@
+cd reference && python3 -m unittest -q test_matrix_model
+----------------------------------------------------------------------
+Ran 8 tests in 0.047s
+
+OK
+mkdir -p build reports/waveforms reports/benchmarks
+iverilog -g2012 -Wall -o build/mac.out rtl/mac_unit.v tb/tb_mac_unit.sv
+vvp build/mac.out | tee build/mac.log | grep -q "TEST_RESULT: PASS" && tail -3 build/mac.log | head -2
+tb_mac_unit: 393218 checks, 0 errors
+TEST_RESULT: PASS tb_mac_unit
+iverilog -g2012 -Wall -o build/pe.out rtl/mac_unit.v rtl/processing_element.v tb/tb_processing_element.sv
+vvp build/pe.out | tee build/pe.log | grep -q "TEST_RESULT: PASS" && tail -3 build/pe.log | head -2
+tb_processing_element: 42 checks, 0 errors
+TEST_RESULT: PASS tb_processing_element
+iverilog -g2012 -Wall -o build/outbuf.out rtl/output_buffer.v tb/tb_output_buffer.sv
+vvp build/outbuf.out | tee build/outbuf.log | grep -q "TEST_RESULT: PASS" && tail -3 build/outbuf.log | head -2
+tb_output_buffer: 0 errors
+TEST_RESULT: PASS tb_output_buffer
+iverilog -g2012 -Wall -o build/array.out rtl/mac_unit.v rtl/processing_element.v rtl/systolic_array_4x4.v tb/tb_systolic_array.sv
+vvp build/array.out | tee build/array.log | grep -q "TEST_RESULT: PASS" && tail -3 build/array.log | head -2
+tb_systolic_array: 77 jobs, 20944 checks, 0 errors
+TEST_RESULT: PASS tb_systolic_array
+iverilog -g2012 -Wall -o build/top.out rtl/mac_unit.v rtl/processing_element.v rtl/systolic_array_4x4.v rtl/input_buffers.v rtl/skew_scheduler.v rtl/array_controller.v rtl/output_buffer.v rtl/matrix_data_interface.v rtl/axivex_top.v tb/tb_axivex_top.sv
+vvp build/top.out +VEC=reference/test_vectors/directed.txt +OUT=build/directed_rtl.txt \
+    +SCEN | tee build/top_scen.log | grep -E "tb_axivex_top:|TEST_RESULT|ERROR|FAIL"
+tb_axivex_top: 35 transactions checked, 0 failed, 0 monitor/assert errors
+TEST_RESULT: PASS tb_axivex_top
+grep -q "TEST_RESULT: PASS" build/top_scen.log
+vvp build/top.out +VEC=reference/test_vectors/directed.txt +OUT=build/directed_rtl.txt \
+    +TRACE=build/directed_trace.txt +TRACE_N=100 > build/top_dir.log
+grep -q "TEST_RESULT: PASS" build/top_dir.log
+python3 reference/comparison/compare_rtl.py --vec reference/test_vectors/directed.txt --rtl build/directed_rtl.txt \
+    --trace build/directed_trace.txt
+result check: 21 transactions, 0 problems
+trace check: 21 traced transactions, 0 problems
+COMPARE_RESULT: PASS
+iverilog -g2012 -Wall -o build/top.out rtl/mac_unit.v rtl/processing_element.v rtl/systolic_array_4x4.v rtl/input_buffers.v rtl/skew_scheduler.v rtl/array_controller.v rtl/output_buffer.v rtl/matrix_data_interface.v rtl/axivex_top.v tb/tb_axivex_top.sv
+vvp build/top.out +VEC=reference/test_vectors/random.txt +OUT=build/random_rtl.txt | tee build/top_rand.log | grep -E "tb_axivex_top:|TEST_RESULT"
+tb_axivex_top: 128 transactions checked, 0 failed, 0 monitor/assert errors
+TEST_RESULT: PASS tb_axivex_top
+grep -q "TEST_RESULT: PASS" build/top_rand.log
+python3 reference/comparison/compare_rtl.py --vec reference/test_vectors/random.txt --rtl build/random_rtl.txt
+result check: 128 transactions, 0 problems
+COMPARE_RESULT: PASS
+{"seed": 20261116, "count": 128, "range": [-128, 127]}
+verilator --lint-only -Wall --top-module axivex_top rtl/mac_unit.v rtl/processing_element.v rtl/systolic_array_4x4.v rtl/input_buffers.v rtl/skew_scheduler.v rtl/array_controller.v rtl/output_buffer.v rtl/matrix_data_interface.v rtl/axivex_top.v
+verilator lint: clean
+=== make test: ALL PASSED ===

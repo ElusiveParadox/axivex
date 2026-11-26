@@ -1,0 +1,871 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[letterpaper,top=0.75in,bottom=0.95in,left=0.625in,right=0.625in,columnsep=0.25in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array}
+\usepackage{titlesec}
+\usepackage{cite}
+\usepackage{balance}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,fit}
+\usepackage[font=footnotesize,labelsep=period,justification=justified,singlelinecheck=off]{caption}
+\captionsetup[table]{labelformat=simple,labelsep=newline,textfont=sc,justification=centering,position=top}
+\renewcommand{\thetable}{\Roman{table}}
+\captionsetup[figure]{name={Fig.},labelsep=period}
+
+\setlength{\parindent}{1.0em}
+\setlength{\parskip}{0pt}
+\renewcommand{\arraystretch}{1.08}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{0pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\emergencystretch=1.5em
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+\titleformat{\section}{\centering\normalfont\footnotesize\scshape}{\thesection.}{0.6em}{\MakeUppercase}
+\titlespacing*{\section}{0pt}{10pt plus 2pt minus 2pt}{5pt plus 1pt}
+\titleformat{\subsection}[runin]{\normalfont\itshape\small}{\thesubsection.}{0.4em}{}[.\ ]
+\titlespacing*{\subsection}{0pt}{4pt plus 1pt}{0.5em}
+\titleformat{\subsubsection}[runin]{\normalfont\itshape\small}{}{0pt}{}[.\ ]
+
+\newcommand{\code}[1]{{\footnotesize\texttt{#1}}}
+\newcommand{\ie}{\emph{i.e.},\ }
+
+\tikzset{
+  blk/.style={draw=black,thick,fill=white,rectangle,minimum height=0.8cm,align=center,font=\footnotesize,inner sep=2pt},
+  pe/.style={draw=black,thick,fill=white,rectangle,minimum width=0.95cm,minimum height=0.8cm,align=center,font=\scriptsize,inner sep=1pt},
+  arr/.style={-{Stealth[length=2.2mm]},thick},
+  arrw/.style={-{Stealth[length=2.2mm]},line width=0.5pt},
+  dsh/.style={-{Stealth[length=2mm]},thick,dash pattern=on 3pt off 2pt},
+  lab/.style={font=\scriptsize,inner sep=1pt}
+}
+
+\pagestyle{empty}
+\hypersetup{pdfauthor={Adityaa Kishore Singh},pdftitle={AXIVEX: A Parameterized Systolic-Array Accelerator for Matrix Multiplication on FPGA Architectures}}
+\begin{document}
+
+\twocolumn[{%
+\begin{center}
+{\fontsize{22}{26}\selectfont AXIVEX: A Parameterized Systolic-Array Accelerator\\[2pt] for Matrix Multiplication on FPGA Architectures}\\[3pt]
+{\large Phase I (Fixed 4$\times$4 Baseline) and Phase II (Parameterized Engine, Handshake Interface and Baseline Study)}\\[10pt]
+{\large Adityaa Kishore Singh}\\[2pt]
+{\small\itshape Newton School of Technology, Rishihood University\\
+Modern Computer Architecture Course Project}\\[8pt]
+\end{center}
+\begin{minipage}{\textwidth}
+\noindent\small\bfseries\itshape
+Abstract\,---\,\upshape\mdseries
+Matrix multiplication sits at the centre of neural-network inference, signal processing and many numerical workloads, and a processor that reuses one multiplier must spend a clock cycle on every multiply-accumulate (MAC). This paper presents AXIVEX, a systolic-array matrix-multiplication accelerator written in synthesizable Verilog and developed in two phases that together form one design. Phase I delivers a fixed 4$\times$4 output-stationary array of sixteen processing elements (PEs) with signed INT8 operands and INT32 accumulation, a skew scheduler, a five-state controller and a packed-port interface. Phase II generalizes the same engine to an $M\times N$ array with reduction length $K$ and configurable widths, adds a valid/ready host interface with one or two input banks, an optional registered scheduler and an optional requantizer, and supplies a single-MAC baseline written in RTL. Every figure reported here comes from an executed simulation or synthesis run. The RTL agrees with an independent Python model in all tests, and a mutation campaign detects 41 of 41 non-equivalent injected faults in the Phase II design. A 4$\times$4$\times$4 job completes in 13 cycles (10 of them compute) against 66 (64) for the one-MAC baseline, a 5.08$\times$ end-to-end and 6.40$\times$ compute-only gain that is not area-normalized. Streaming many jobs is limited by the one-element-per-cycle host port rather than the array: double buffering lowers the steady period from 47 to 33 cycles per job. Open-source Yosys mapping gives 16 DSP48E1 blocks for the 4$\times$4 engine. No Vivado timing, maximum frequency, power or board measurement was obtained, and none is claimed.
+\par\vspace{4pt}
+\noindent{\small\bfseries\itshape Keywords\,---\,\upshape\mdseries systolic array, matrix multiplication, output-stationary dataflow, FPGA, Verilog, INT8 quantization, double buffering.}
+\end{minipage}
+\vspace{4pt}
+}]
+
+\section{Introduction}
+Dense matrix products dominate the arithmetic cost of neural-network inference, and most of that arithmetic is multiply-accumulate. A sequential engine with one MAC unit needs $MNK$ cycles for an $M\times K$ by $K\times N$ product, because every output element is a dot product and every term costs a cycle. A spatial array instead places a MAC in each of many PEs and passes operands between neighbours, so each value fetched from memory is used by several PEs and many MACs complete in every cycle. This organization, the systolic array, is the core of large commercial accelerators and is small enough to be studied completely in a course project.
+
+AXIVEX is such a design, built to be read, simulated and synthesized with free tools only. It was developed in two phases. Phase I produced a verified fixed 4$\times$4 array. Phase II, added to the same code base without changing any Phase I file or test, turned that array into a parameterized engine with a more realistic host interface and a measured baseline. This paper describes the result as one project and marks explicitly which phase introduced each feature.
+
+The contributions are as follows.
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\topsep}{2pt}\setlength{\leftmargin}{1.2em}
+\item A synthesizable output-stationary systolic array with registered east/south operand forwarding and operand-attached valid and last metadata (Phase I).
+\item A parameterized engine for any $M$, $N$, $K$, with checked widths, an optional scheduler pipeline stage, a handshake host interface with double buffering, an optional requantizer and a sequential RTL baseline (Phase II).
+\item A verification environment with an independent Python model, cycle-level monitors, fault injection and mutation testing, plus a browser-based Digital Twin cross-checked against RTL traces.
+\item Measured cycle counts, streaming throughput and Yosys resource mappings, with every claim tied to the tool that produced it.
+\end{itemize}
+
+The rest of the paper is organized as follows. Section~II reviews the background, Section~III states the objectives of each phase, and Section~IV describes the Phase I architecture. Section~V describes the Phase II extensions, Sections~VI and VII cover the implementation and verification, Sections~VIII and IX report simulation and synthesis results, and Sections~X to XII discuss limitations, record the contribution and conclude.
+
+\section{Background and Related Work}
+Kung argued that systolic architectures, regular arrays in which data flows rhythmically through simple cells, allow several computations per memory access and therefore suit compute-bound problems without raising I/O demand \cite{kung1982}. The Google Tensor Processing Unit is the best-known production descendant; its matrix unit is a 65,536-MAC 8-bit array fed by a unified buffer \cite{jouppi2017}. Gemmini is an open-source generator of systolic accelerators with selectable dataflows, scratchpads and a software stack \cite{genc2021}. Eyeriss studied how the choice of what stays stationary in a PE affects energy for convolutional networks and proposed the row-stationary dataflow \cite{chen2016}.
+
+AXIVEX is far smaller than these systems and has a different purpose. It does not aim at competitive throughput; it aims to make every cycle of a systolic computation visible, checkable and reproducible with free tools, and to measure honestly where such an array helps and where the surrounding interface limits it. The common vocabulary is the choice of stationary operand. In a weight-stationary array the weights stay in the PEs while activations and partial sums move; in an input-stationary array the inputs stay; in an output-stationary array each PE keeps one output partial sum while both operands move through it. AXIVEX uses the output-stationary form. Each PE owns exactly one element of $C$, no partial sum travels through the mesh, and the mapping from PE coordinates to result index is direct, which makes the design easy to verify and to explain.
+
+\begin{table}[t]
+\centering
+\caption{Dataflow options and their status in AXIVEX}\label{tab:dataflow}
+\footnotesize
+\begin{tabular}{@{}p{0.78in}p{0.62in}p{0.82in}p{0.95in}@{}}
+\toprule
+Dataflow & Stays in PE & Moves & Status here\\
+\midrule
+Output-stationary & partial sum $C_{i,j}$ & A and B & implemented, verified\\
+Weight-stationary & weights & activations, partial sums & evaluated on paper, not built\\
+Input-stationary & inputs & weights, partial sums & evaluated on paper, not built\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Problem Statement and Objectives}
+\textbf{Phase I objective.} Design, implement and verify in synthesizable Verilog an accelerator that computes $C_{4\times4}=A_{4\times4}B_{4\times4}$ with signed INT8 inputs, signed INT32 accumulation, sixteen PEs, eastward A flow and southward B flow.
+
+\textbf{Phase II objective.} Generalize the verified design in array shape, reduction length and widths; replace the 776-bit parallel interface with a handshake interface that can overlap loading with computation; measure the array against a sequential baseline in RTL; and extend verification, without relaxing any Phase I test.
+
+\textbf{Constraints.} Free tools only; no physical FPGA board; Vivado is not available on the development machine. Results are therefore limited to RTL simulation, lint and Yosys synthesis, and the report states this wherever it matters.
+
+\section{Phase I: Fixed 4$\times$4 Architecture}
+\subsection{System overview}
+Fig.~\ref{fig:hld} shows the Phase I blocks. The host presents packed matrices and a \code{start} request. The interface block detects a rising edge, accepts it only when idle and flags a start received while busy. The input buffers latch $A$ and $B$ on the accepted edge, so the host may change its inputs afterwards. The scheduler then drives skewed operands into the PE mesh under control of the array controller, and the output buffer collects the sixteen results.
+
+\begin{figure*}[t]
+\centering
+\resizebox{0.97\textwidth}{!}{%
+\begin{tikzpicture}[node distance=0.55cm]
+\node[blk,minimum width=1.7cm] (host) {Host /\\testbench};
+\node[blk,right=of host,minimum width=2.1cm] (mdi) {matrix\_data\_\\interface};
+\node[blk,right=of mdi,minimum width=1.9cm] (ibuf) {input\_buffers\\(A, B latched)};
+\node[blk,right=of ibuf,minimum width=1.9cm] (sk) {skew\_scheduler};
+\node[blk,right=of sk,minimum width=2.4cm,minimum height=1.4cm] (arr) {systolic\_array\_4x4\\16 $\times$ processing\_element\\(mac\_unit in each)};
+\node[blk,right=of arr,minimum width=1.7cm] (obuf) {output\_buffer\\(16 results)};
+\node[blk,below=1.1cm of sk,minimum width=3.2cm] (ctl) {array\_controller\\IDLE, CLEAR, RUN, RETIRE, DONE};
+\draw[arr] (host)--(mdi);
+\draw[arr] (mdi)--(ibuf);
+\draw[arr] (ibuf)--(sk);
+\draw[arr] (sk)--(arr);
+\draw[arr] (arr)--(obuf);
+\draw[arr] (obuf.north) -- ++(0,0.9) -| ([xshift=-0.0cm]host.north);
+\node[lab] at ([yshift=0.25cm]$(obuf.north)!0.5!(host.north)+(0,0.9)$) {packed C (512 bit), done, c\_valid, result\_error};
+\draw[arrw] (mdi.south) |- (ctl.west) node[lab,pos=0.75,above] {accepted start};
+\draw[arrw] (ctl.north) -- (sk.south) node[lab,midway,right] {cycle count};
+\draw[arrw] ([yshift=0.2cm]ctl.east) -| ([xshift=-0.5cm]arr.south) node[lab,pos=0.5,above] {clear, run};
+\draw[arrw] ([yshift=-0.2cm]ctl.east) -| ([xshift=0.3cm]obuf.south) node[lab,pos=0.6,below] {retire};
+\end{tikzpicture}}
+\caption{Phase I high-level architecture. Data moves left to right; the controller sequences clearing, the run window and retirement.}\label{fig:hld}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\caption{Phase I modules and responsibilities}\label{tab:modules}
+\footnotesize
+\begin{tabular}{@{}p{1.38in}p{1.87in}@{}}
+\toprule
+Module & Responsibility\\
+\midrule
+\code{axivex\_top} & integration and external ports\\
+\code{matrix\_data\_interface} & start edge detect; accept only when idle; flag start while busy\\
+\code{input\_buffers} & capture packed A and B on the accepted start\\
+\code{array\_controller} & IDLE, CLEAR, RUN, RETIRE, DONE; cycle counter\\
+\code{skew\_scheduler} & select the delayed A row and B column from the cycle count\\
+\code{systolic\_array\_4x4} & connect sixteen PEs in a regular mesh\\
+\code{processing\_element} & operand forwarding, metadata, one accumulator, completion flag\\
+\code{mac\_unit} & signed multiply and sign-extended accumulate\\
+\code{output\_buffer} & store each C element; count captures; detect duplicate pulses\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Processing element}
+Each PE (Fig.~\ref{fig:pe}) holds registered copies of the incoming A and B operands together with their valid and last flags, so every operand advances exactly one hop per clock. When both valid inputs are high in a cycle, the product of the two signed 8-bit operands is sign-extended from 16 to 32 bits and added to the accumulator:
+\begin{equation}
+\mathrm{acc}_{i,j}\leftarrow \mathrm{acc}_{i,j}+A_{i,k}\,B_{k,j}.
+\end{equation}
+When both last flags are also high, the same sum is written to the result register and \code{result\_valid} pulses for one cycle. The final result is formed from the old accumulator plus the current product; taking the accumulator alone would drop the last term, a defect that the all-ones directed test and the mutation campaign were designed to expose.
+
+A synchronous active-low reset and the one-cycle \code{clear\_acc} both zero the accumulator, the result register, \code{result\_valid} and the forwarding registers, so a new job never inherits stale partial sums or valid bits. \code{result\_valid} is high for exactly the cycle after the final MAC.
+
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}
+\node[lab] at (-0.2,3.4) {a\_in};
+\draw[arr] (0,3.4)--(2.0,3.4);
+\node[blk,minimum width=1.7cm,minimum height=0.7cm] (areg) at (2.85,3.4) {A reg\\+ valid, last};
+\draw[arr] (3.7,3.4)--(5.6,3.4) node[lab,right] {a\_out};
+\node[lab] at (-0.2,0.4) {b\_in};
+\draw[arr] (0,0.4)--(2.0,0.4);
+\node[blk,minimum width=1.7cm,minimum height=0.7cm] (breg) at (2.85,0.4) {B reg\\+ valid, last};
+\draw[arr] (3.7,0.4)--(5.6,0.4) node[lab,right] {b\_out};
+\fill (0.9,3.4) circle (1.3pt);
+\fill (1.5,0.4) circle (1.3pt);
+\draw[arrw] (0.9,3.4)--(0.9,2.45);
+\draw[arrw] (1.5,0.4)--(1.5,1.35);
+\node[draw=black,thick,circle,minimum size=0.9cm,font=\footnotesize] (mul) at (1.2,1.9) {$\times$};
+\draw[arrw] (0.9,2.45)--(0.9,2.3);
+\draw[arrw] (1.5,1.35)--(1.5,1.5);
+\node[draw=black,thick,circle,minimum size=0.8cm,font=\footnotesize] (add) at (3.0,1.9) {$+$};
+\draw[arr] (mul.east)--(add.west) node[lab,midway,above] {16 b};
+\node[blk,minimum width=1.2cm,minimum height=0.7cm] (acc) at (4.5,1.9) {acc\\32 b};
+\draw[arr] (add.east)--(acc.west);
+\draw[arr] (acc.east)--(5.6,1.9) node[lab,right] {result};
+\draw[arrw] (acc.north) -- ++(0,0.35) -| (add.north);
+\node[lab] at (3.8,2.75) {feedback};
+\draw[arrw] (4.5,0.85) -- (acc.south) node[lab,midway,right] {clear\_acc};
+\end{tikzpicture}}
+\caption{Processing element. Operands pass through registers (one hop per clock) while the local accumulator holds the partial sum for one output element.}\label{fig:pe}
+\end{figure}
+
+\subsection{Mesh and output-stationary dataflow}
+Sixteen PEs form a 4$\times$4 mesh (Fig.~\ref{fig:mesh}). PE$(i,j)$ receives A from its west neighbour and B from its north neighbour, forwards each to the opposite side, and keeps the partial sum for $C[i][j]$ in place. No partial sum is routed through the mesh. Unused outputs on the east and south edges terminate in unconnected wires.
+
+\begin{figure}[t]
+\centering
+\resizebox{0.92\columnwidth}{!}{%
+\begin{tikzpicture}
+\foreach \i in {0,1,2,3}{
+  \foreach \j in {0,1,2,3}{
+    \node[pe] (p\i\j) at (\j*1.75,-\i*1.45) {PE\\$(\i,\j)$};
+  }
+}
+\foreach \i in {0,1,2,3}{
+  \foreach \j in {0,1,2}{
+    \pgfmathtruncatemacro{\jn}{\j+1}
+    \draw[arr] (p\i\j.east)--(p\i\jn.west);
+  }
+  \draw[arr] ([xshift=-0.9cm]p\i0.west)--(p\i0.west);
+  \node[lab,anchor=east] at ([xshift=-0.9cm]p\i0.west) {A row \i};
+}
+\foreach \j in {0,1,2,3}{
+  \foreach \i in {0,1,2}{
+    \pgfmathtruncatemacro{\in}{\i+1}
+    \draw[arr] (p\i\j.south)--(p\in\j.north);
+  }
+  \draw[arr] ([yshift=0.75cm]p0\j.north)--(p0\j.north);
+  \node[lab,anchor=south] at ([yshift=0.75cm]p0\j.north) {B col \j};
+}
+\end{tikzpicture}}
+\caption{The 4$\times$4 mesh. A moves east along rows, B moves south along columns, and each PE keeps its own accumulator.}\label{fig:mesh}
+\end{figure}
+
+\subsection{Skew schedule}
+For $C[i][j]=\sum_k A[i][k]B[k][j]$ to be formed in PE$(i,j)$, the $k$-th A and B operands must reach it in the same cycle. Row $i$ therefore injects $A[i][k]$ at cycle $t=i+k$ and column $j$ injects $B[k][j]$ at $t=j+k$. A travels $j$ hops east and B travels $i$ hops south, so both arrive at
+\begin{equation}
+t_{\mathrm{MAC}}(i,j,k)=i+j+k .
+\end{equation}
+The last term $k=K-1$ is processed at $t=K-1+i+j$, the last PE finishes at $t=K+M+N-3$, and the run window is $K+M+N-2$ cycles, which is 10 for $M=N=K=4$. The last marker travels with its operand instead of being a single global pulse, because the skew gives every PE a different final cycle and a global pulse would reach most of them at the wrong time. Results therefore appear on anti-diagonals of the mesh, from PE$(0,0)$ first to PE$(3,3)$ last, not all together.
+
+As a worked case, take $C[1][2]$ with $K=4$. Table~\ref{tab:sched} lists when each operand pair is injected and when it meets in PE$(1,2)$. A has two hops to travel east and B one hop south, so the injection times differ by one cycle but the arrival times coincide, and the final MAC at $t=6$ equals $K-1+i+j$.
+
+\begin{table}[t]
+\centering
+\caption{Operand timing for $C[1][2]$ ($K=4$)}\label{tab:sched}
+\footnotesize
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$k$ & $A[1][k]$ injected & $B[k][2]$ injected & hops (A, B) & meet at $t$ & MAC\\
+\midrule
+0 & 1 & 2 & 2, 1 & 3 & first\\
+1 & 2 & 3 & 2, 1 & 4 & \\
+2 & 3 & 4 & 2, 1 & 5 & \\
+3 & 4 & 5 & 2, 1 & 6 & last\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Controller}
+The controller (Fig.~\ref{fig:fsm}) has five states. IDLE waits for an accepted start. CLEAR lasts one cycle and zeroes every accumulator, forwarding register and counter. RUN lasts ten cycles for the 4$\times$4$\times$4 job, during which the scheduler injects skewed operands. RETIRE collects the PE completion pulses; because several PEs can finish in the same cycle, it counts every pulse in a cycle rather than adding one, and it leaves only when all sixteen results are captured. DONE raises a one-cycle \code{done} pulse with \code{c\_valid} and returns to IDLE. A start received while busy is rejected and flagged; no overlapping transactions are supported in Phase I.
+
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}
+\foreach \n/\x in {IDLE/0,CLEAR/2.3,RUN/4.6,RETIRE/6.9,DONE/9.2}{
+  \node[draw=black,thick,circle,minimum size=1.15cm,font=\scriptsize] (\n) at (\x,0) {\n};
+}
+\draw[arr] (IDLE)--(CLEAR) node[lab,midway,above] {start};
+\draw[arr] (CLEAR)--(RUN) node[lab,midway,above] {1 cycle};
+\draw[arr] (RUN)--(RETIRE) node[lab,midway,above] {10 cycles};
+\draw[arr] (RETIRE)--(DONE) node[lab,midway,above] {16 of 16};
+\draw[arr] (DONE) -- ++(0,-1.1) -| (IDLE) node[lab,pos=0.25,below] {pulse, then return};
+\end{tikzpicture}}
+\caption{Controller state machine. The 10-cycle RUN window is $K+M+N-2$ for the 4$\times$4$\times$4 job.}\label{fig:fsm}
+\end{figure}
+
+\subsection{Numeric contract and interface}
+Operands are signed two's-complement INT8, the product is 16 bits, and the accumulator is 32 bits. The width needed to avoid overflow is
+\begin{equation}
+\mathrm{ACC\_W}\ge 2\,\mathrm{DATA\_W}+\lceil\log_2 K\rceil .
+\end{equation}
+The worst case for $K=4$ is four products of $(-128)(-128)=16{,}384$, which sum to 65{,}536 and need 18 signed bits, so a 17-bit accumulator would fail and the 32-bit default has ample margin. No truncation is applied; the full-width sum is exposed.
+
+The Phase I top level takes \code{clk}, an active-low synchronous \code{rst\_n}, \code{start}, and two packed 128-bit matrices, and returns \code{busy}, \code{done}, a packed 512-bit $C$, \code{c\_valid}, \code{start\_rejected} and \code{result\_error}. Packing is row-major with element $(i,j)$ at flat index $4i+j$: $A[i][k]$ is \code{a\_flat[(i*4+k)*8 +: 8]}, $B[k][j]$ is \code{b\_flat[(k*4+j)*8 +: 8]} and $C[i][j]$ is \code{c\_flat[(i*4+j)*32 +: 32]}. Flat ports are used because unpacked array ports are not portable across tools. The cost is 259 input and 517 output bits, which exceeds the 106 user I/O of the xc7a35tcpg236-1 reference device \cite{ds180}; the Phase I top is therefore meant for out-of-context synthesis. This is the main reason Phase II changes the interface.
+
+\section{Phase II: Parameterized Engine and Host Interface}
+\subsection{What Phase II changes}
+Phase II leaves the Phase I RTL in place and adds a second set of modules (Table~\ref{tab:phases}). It reuses the Phase I \code{mac\_unit} and \code{array\_controller} unchanged. The parts that depended on the fixed size or the wide interface are replaced.
+
+\begin{table}[t]
+\centering
+\caption{Phase I and Phase II at a glance}\label{tab:phases}
+\small
+\begin{tabular}{@{}p{0.9in}p{1.0in}p{1.35in}@{}}
+\toprule
+Aspect & Phase I & Phase II\\
+\midrule
+Array & fixed 4$\times$4 & $M\times N$, any $K$\\
+Widths & INT8 / INT32 & DATA\_W, ACC\_W (checked)\\
+Result path & PE result reg + output buffer & results kept in PE accumulators\\
+Interface & 776 packed port bits & 80 port bits, valid/ready\\
+Input storage & one latch stage & 1 or 2 banks, commit queue\\
+Scheduler & combinational & optional register (PIPE)\\
+Output view & exact INT32 & exact + optional requantized\\
+Baseline & modelled (closed form) & single-MAC RTL\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Phase II modules}\label{tab:p2mod}
+\footnotesize
+\begin{tabular}{@{}p{1.15in}p{2.1in}@{}}
+\toprule
+Module & Role\\
+\midrule
+\code{axivex2\_pe} & registered forwarding, valid/last metadata, one accumulator, \code{result\_valid}\\
+\code{axivex2\_array} & generate-loop $M\times N$ mesh\\
+\code{axivex2\_sched} & parameterized skew; optional registered outputs (\code{PIPE})\\
+\code{axivex2\_engine} & one job: controller, scheduler, mesh and per-PE result tracking\\
+\code{axivex2\_quant} & optional round, shift, ReLU and saturate\\
+\code{axivex2\_top} & write and commit interface, banks, result stream, sticky errors\\
+\code{baseline\_single\_mac} & sequential single-MAC reference engine\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Parameterized engine}
+The module \code{axivex2\_engine} instantiates an $M\times N$ mesh of \code{axivex2\_pe} with generate loops. The scheduler windows generalize to $k=t-i$ for row $i$ and $k=t-j$ for column $j$, valid when $0\le k<K$. With the optional scheduler register (\code{PIPE=1}) every lane is delayed by the same cycle, so alignment is unchanged and
+\begin{align}
+t_{\mathrm{MAC}}(i,j,k)&=i+j+k+\mathrm{PIPE},\\
+T_{\mathrm{RUN}}&=K+M+N-2+\mathrm{PIPE},\\
+T_{\mathrm{DONE}}&=K+M+N+1+\mathrm{PIPE},
+\end{align}
+where $T_{\mathrm{DONE}}$ counts from the start cycle as cycle 0 and equals 13 for 4$\times$4$\times$4. At elaboration the design rejects $\mathrm{ACC\_W}<2\,\mathrm{DATA\_W}+\lceil\log_2K\rceil$, non-positive dimensions, $\mathrm{DATA\_W}<2$ and $\mathrm{PIPE}\notin\{0,1\}$. The check is a generate-time error that Verilator and Yosys enforce; Icarus Verilog does not.
+
+\begin{table}[t]
+\centering
+\caption{Configuration parameters of the Phase II design}\label{tab:params}
+\footnotesize
+\begin{tabular}{@{}p{0.72in}p{1.1in}p{1.45in}@{}}
+\toprule
+Parameter & Meaning & Effect\\
+\midrule
+\code{M}, \code{N} & rows of A and C; columns of B and C & number of PE rows and columns\\
+\code{K} & reduction dimension & products accumulated per output\\
+\code{DATA\_W} & signed operand width & input range, multiplier width\\
+\code{ACC\_W} & signed accumulator width & result range, checked against $K$\\
+\code{PIPE} & scheduler register, 0 or 1 & one extra cycle; timing gain unmeasured\\
+\code{NUM\_BANKS} & input banks, 1 or 2 & whether loading overlaps compute\\
+\code{QUANT\_EN} & enable requantizer & adds a narrow output view\\
+\code{OUT\_W}, \code{SH\_W} & quantized width; shift-control width & width of \code{res\_q}; shift range\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two datapath changes follow from the output-stationary choice. The duplicate result register in the Phase I PE is removed, since after the last MAC the accumulator already holds $C_{i,j}$. The output buffer is also removed: results stay in the PE accumulators and a tracker keeps one valid bit per PE. A consequence is that the next job cannot start until the result stream has been drained.
+
+\subsection{Handshake interface and double buffering}
+\code{axivex2\_top} (Fig.~\ref{fig:p2top}) exposes a write channel (valid, ready, A/B select, address, data), a commit channel, and a result stream with valid, ready, data, index and last. The host writes one element per accepted transfer; the address of $A[i][k]$ is $iK+k$ and of $B[k][j]$ is $kN+j$. A commit declares a fully loaded bank ready to run. A commit of a bank with any unwritten element is consumed but rejected and flagged, and an out-of-range write address is dropped and flagged, so a partial matrix is never executed. The three sticky error flags, \code{result\_error}, \code{incomplete\_commit} and \code{bad\_address}, clear on \code{err\_clr}.
+
+\begin{table}[t]
+\centering
+\caption{Phase II top-level interface groups}\label{tab:if}
+\footnotesize
+\begin{tabular}{@{}p{0.75in}p{2.5in}@{}}
+\toprule
+Group & Signals and meaning\\
+\midrule
+Write & \code{wr\_valid}, \code{wr\_ready}, \code{wr\_sel}, \code{wr\_addr}, \code{wr\_data}: one matrix element moves when valid and ready are both high; ready is low in a commit cycle\\
+Commit & \code{commit\_valid}, \code{commit\_ready}: a fully written bank joins the job queue\\
+Result & \code{res\_valid}, \code{res\_ready}, \code{res\_data}, \code{res\_index}, \code{res\_last}: row-major stream of exact $C$ values\\
+Quantized & \code{q\_shift}, \code{q\_relu}, \code{res\_q}: optional narrow view of each result\\
+Status & \code{busy}, \code{done}, \code{jobs\_queued}, \code{err\_flags}, \code{err\_clr}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Sticky error flags of the Phase II top}\label{tab:err}
+\footnotesize
+\begin{tabular}{@{}p{0.95in}p{1.2in}p{1.1in}@{}}
+\toprule
+Flag & Trigger & Effect\\
+\midrule
+\code{bad\_address} & write address outside the A or B range & write consumed and dropped\\
+\code{incomplete\_commit} & commit with any element unwritten & commit consumed and rejected; bank data kept\\
+\code{result\_error} & a PE emits a second result in one job & flag latched\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\resizebox{0.9\textwidth}{!}{%
+\begin{tikzpicture}
+\node[blk,minimum width=1.9cm,minimum height=1.6cm] (host) at (0,0) {Host\\write, commit,\\result stream};
+\node[blk,minimum width=2.1cm] (b0) at (3.7,0.8) {Input bank 0\\A store, B store};
+\node[blk,minimum width=2.1cm] (b1) at (3.7,-0.8) {Input bank 1\\A store, B store};
+\node[blk,minimum width=2.2cm,minimum height=2.1cm] (eng) at (7.6,0) {axivex2\_engine\\controller,\\scheduler,\\$M\times N$ PE mesh};
+\node[blk,minimum width=2.1cm] (rs) at (11.3,0) {result stream\\row-major, index,\\last};
+\node[blk,minimum width=1.9cm] (q) at (14.6,0) {axivex2\_quant\\(optional)};
+\node[blk,minimum width=5.4cm] (st) at (7.6,2.9) {commit queue, bank release on DONE\\status: busy, done, jobs\_queued, err\_flags};
+\draw[arr] (host.east) -- (1.55,0) |- (b0.west);
+\draw[arr] (1.55,0) |- (b1.west);
+\node[lab,above] at (1.15,0.0) {write};
+\draw[arr] (b0.east) -- (5.6,0.8) |- ([yshift=0.4cm]eng.west);
+\draw[arr] (b1.east) -- (5.6,-0.8) |- ([yshift=-0.4cm]eng.west);
+\draw[arr] (eng) -- (rs) node[lab,midway,above] {C values};
+\draw[arr] (rs) -- (q) node[lab,midway,above] {res\_data};
+\draw[arr] (rs.south) -- (11.3,-1.7) -- ([xshift=0.5cm]0,-1.7) -- ([xshift=0.5cm]host.south);
+\node[lab,above] at (6.0,-1.7) {exact res\_data stream};
+\draw[arr] (q.south) -- (14.6,-2.5) -- ([xshift=-0.5cm]0,-2.5) -- ([xshift=-0.5cm]host.south);
+\node[lab,below] at (7.0,-2.5) {res\_q (narrow view)};
+\draw[arrw] (st.south) -- (eng.north);
+\draw[arrw] (host.north) -- (0,2.9) -- (st.west);
+\end{tikzpicture}}
+\caption{Phase II top level. Two input banks form a queue: the host fills one bank while the engine computes from the other, and a bank is released when its job is done.}\label{fig:p2top}
+\end{figure*}
+
+With one bank the host and engine share the same storage, so loading, computing and draining are serialized. With two banks the host fills one bank while the engine runs from the other, and the banks swap roles after each commit. A bank is released by the engine's DONE pulse, not at launch or commit. Backpressure therefore appears only at job boundaries (no free bank, full queue, or an undrained result stream); there is no stall propagation inside a running job, which keeps the schedule deterministic.
+
+A job therefore proceeds in six steps. The host writes the $MK$ elements of A and the $KN$ elements of B into a free bank, one per cycle. It then issues a commit, which queues the bank if every element was written. When the engine is idle and the previous results have been drained, the oldest queued job launches. The engine clears the mesh, streams the skewed operands for $K+M+N-2+\mathrm{PIPE}$ cycles and retires when every PE has reported. The results are then read out in row-major order through the result stream, and the bank is released at the engine's DONE pulse.
+
+\subsection{Requantizer and baseline}
+The optional \code{axivex2\_quant} block converts an exact result to a narrower view with round-half-up, an arithmetic right shift, optional ReLU and saturation to \code{OUT\_W} bits. The arithmetic shift preserves the sign; a logical shift would corrupt negative values. A shift at least as wide as the input returns zero instead of invoking a width-wrapped constant. The exact \code{res\_data} output is always available alongside it.
+
+\code{baseline\_single\_mac} is real RTL with one MAC unit and the same launch/done contract: one CLEAR cycle, then $MNK$ MAC cycles, then DONE. It makes the comparison in Section~\ref{sec:results} a measurement instead of a formula. Weight-stationary and input-stationary mappings were evaluated qualitatively and not built, because the measurements below show the host interface, not the dataflow, to be the limit.
+
+\section{Implementation and Toolchain}
+The RTL is Verilog-2001 with explicit signed arithmetic, nonblocking assignments for all registers, a synchronous active-low reset on every stateful module and flat packed ports. Phase I has nine modules in \code{rtl/}; Phase II adds seven modules and the baseline in \code{rtl/phase2/}. Testbenches are SystemVerilog and are kept apart from the synthesizable hierarchy. The flow uses only free tools: Icarus Verilog 12.0 for simulation, Verilator 5.020 for lint and parameter rejection, Yosys 0.33 for synthesis, GTKWave for waveform inspection, Python 3 for the reference model, and Node.js with React, TypeScript and Vite for the Digital Twin. A single \code{make test} runs the Phase I and Phase II regressions; separate targets cover mutation, benchmarking, synthesis sweeps and waveform generation.
+The principal commands are \code{make test-p1}, \code{make test-p2}, \code{make mutation-p2}, \code{make bench-p2}, \code{make synth-p2}, \code{make wave-p2} and \code{make fixtures-p2}, and \code{npm run test}, \code{npm run build} and \code{npm run dev} inside the Digital Twin directory. Regression logs, benchmark tables, synthesis statistics and a VCD waveform are saved under \code{reports/}, together with tool versions and dates, so that every number in this paper can be traced to a file.
+
+The \textbf{Digital Twin} is a browser application whose simulation engine is pure TypeScript and independent of the React layer. It advances exactly one clock per step, shows operand propagation across the mesh, per-PE registers, results against the reference, and in Phase II the banks, handshakes and architecture comparison. It is a behavioural model, not an execution of a bitstream, and it is checked against recorded RTL traces, result files and top-level logs rather than proven equivalent.
+
+\begin{figure}[t]
+\centering
+\resizebox{0.95\columnwidth}{!}{%
+\begin{tikzpicture}
+\node[blk,minimum width=3.5cm,minimum height=1.2cm] (eng) at (0,2.2) {simulation engine\\(engine, engine2)\\pure TypeScript,\\one step = one clock};
+\node[blk,minimum width=3.5cm,minimum height=1.2cm] (ui) at (4.9,2.2) {React views\\mesh, registers,\\results, banks,\\comparison};
+\node[blk,minimum width=3.5cm,minimum height=1.0cm] (fx) at (0,0) {RTL fixtures\\traces, results, logs};
+\node[blk,minimum width=3.5cm,minimum height=1.0cm] (ts) at (4.9,0) {Vitest tests\\engine vs fixtures};
+\draw[arr] (eng)--(ui) node[lab,midway,above] {state, trace};
+\draw[arr] (fx)--(ts);
+\draw[arr] (eng.south east)--(ts.north west);
+\end{tikzpicture}}
+\caption{Digital Twin structure. The views only display engine state, and the engine is tested against fixtures produced by the RTL.}\label{fig:twin}
+\end{figure}
+
+\section{Verification Methodology}
+Verification climbs from the smallest unit to the integrated top level, and the correctness argument rests on independent agreement between three sources: the RTL, a Python model, and the Digital Twin.
+
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}
+\node[blk,minimum width=7.4cm] (vec) at (3.7,4.3) {test vectors: directed set + 128 random pairs (seed 20261116)};
+\node[blk,minimum width=2.2cm,minimum height=1.1cm] (py) at (0.95,2.4) {Python model\\independent\\integer loops};
+\node[blk,minimum width=2.2cm,minimum height=1.1cm] (rtl) at (3.7,2.4) {RTL testbench\\Icarus Verilog};
+\node[blk,minimum width=2.2cm,minimum height=1.1cm] (dt) at (6.45,2.4) {Digital Twin\\TypeScript\\engine};
+\node[blk,minimum width=3.3cm] (c1) at (1.85,0.4) {expected vs RTL:\\results and traces};
+\node[blk,minimum width=3.3cm] (c2) at (5.55,0.4) {twin vs RTL:\\fixture replay};
+\draw[arr] (vec.south -| py)--(py.north);
+\draw[arr] (vec.south -| rtl)--(rtl.north);
+\draw[arr] (vec.south -| dt)--(dt.north);
+\draw[arr] (py.south)--(c1.north -| py);
+\draw[arr] (rtl.south)--(c1.north -| rtl.south west);
+\draw[arr] (rtl.south)--(c2.north -| rtl.south east);
+\draw[arr] (dt.south)--(c2.north -| dt);
+\end{tikzpicture}}
+\caption{Three-way cross-check. The same vectors drive the RTL, an independent Python model and the Digital Twin; results and cycle traces must agree.}\label{fig:flow}
+\end{figure}
+
+\textit{Reference model.} The Python model computes $C=\sum_k A_{ik}B_{kj}$ directly with integer loops and shares no scheduling logic with the RTL. It generates directed vectors (identity, zero, all-ones, positive, negative, mixed sign, diagonal, sparse, INT8 extremes, alternating signs, back-to-back jobs) and 128 random pairs with the recorded seed 20261116. The Phase II model also predicts cycle counts in closed form.
+
+\textit{Unit and integration tests.} The MAC is tested over all 65,536 INT8 pairs with six accumulator seeds. The PE, output buffer, mesh and top level each have a self-checking testbench. A cycle-level monitor checks that A and B valid flags stay aligned, that accumulation happens only on a valid pair, that forwarding loses no data, that last markers coincide on the final pair, that each PE emits exactly one result, and that \code{done} never rises early. Scenario tests cover reset in IDLE, CLEAR, RUN and RETIRE, a start while busy, a held start and consecutive jobs.
+
+\textit{Phase II additions.} The engine testbench runs 14 geometry, width and pipeline configurations with 78 vectors each and checks, per cycle, the MAC time $t=i+j+k+\mathrm{PIPE}$ with the correct operands, one result pulse per PE, and the RUN, RETIRE and total cycle counts. It injects faults: a forced duplicate result must latch \code{result\_error}, and a suppressed result must hold the controller in RETIRE so that \code{done} is never premature. The handshake top is run with random host stalls, shuffled and rewritten writes, error scenarios and resets; each run is verified by the testbench, by a Python reconstruction from logged ports, and by a cycle-exact replay in the Digital Twin. The requantizer is checked exhaustively for 12-bit inputs and on wide random vectors.
+
+\textit{Mutation testing.} A script injects single-line defects such as firing on A-valid OR B-valid, not clearing an accumulator, shifting a last marker by one cycle, accepting an incomplete commit, or using a logical shift, and requires the suite to fail on each. The first Phase II run left six mutants alive, which led to a PE-level test, the fault-injection scenarios and a commit-after-commit scenario; the suite was strengthened rather than the mutants excused.
+
+\begin{table}[t]
+\centering
+\caption{Mutation testing by design block}\label{tab:mut}
+\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Design block & Mutants killed & Equivalent & Phase\\
+\midrule
+Phase I top, controller, output buffer & 18 & 1 & I\\
+Processing element & 7 & 0 & II\\
+Scheduler & 7 & 0 & II\\
+Engine & 6 & 0 & II\\
+Handshake top & 13 & 1 & II\\
+Requantizer & 5 & 0 & II\\
+Single-MAC baseline & 3 & 0 & II\\
+\midrule
+Phase II total & 41 of 41 & 1 & II\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Verification results (Icarus Verilog 12.0)}\label{tab:ver}
+\footnotesize
+\begin{tabular}{@{}llr@{}}
+\toprule
+Phase & Test & Result\\
+\midrule
+I & MAC, exhaustive & 393,218 checks, 0 errors\\
+I & PE unit & 42 checks, 0 errors\\
+I & Mesh & 77 jobs, 20,944 checks, 0 errors\\
+I & Top, directed + scenarios & 35 jobs, 0 failed\\
+I & Top, random (seed 20261116) & 128 jobs, 0 failed\\
+I & Mutation & 18/18 killed, 1 equiv.\\
+II & Engine, 14 configs $\times$ 78 vectors & all pass\\
+II & Single-MAC baseline, 8 configs & 624 jobs, all pass\\
+II & Handshake top, 10 runs & 252 jobs, all pass\\
+II & PE (Phase I TB + extra) & 42 + 26 checks, 0 errors\\
+II & Quantizer & 251,456 checks, 0 errors\\
+II & Lint, parameter sets & 22 clean, 10 rejected\\
+II & Mutation & 41/41 killed, 1 equiv.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Results}\label{sec:results}
+\subsection{Functional correctness}
+Table~\ref{tab:ver} lists the executed results. The full regression finished with every Phase I and Phase II check passing, and the Phase I tests run unchanged against the Phase II design. The Phase II mutation campaign killed 41 of 41 non-equivalent mutants in 102 s. The one equivalent mutant removes a defensive result-pointer reset that cannot change reachable behaviour, because the pointer is already zero whenever a new job may launch. Mutation survival rate is stronger evidence than a passing run on unmodified RTL, but it is not a formal proof.
+
+Three configurations sit exactly at the minimum accumulator width given by Eq.~(3): 4$\times$4$\times$4 with 8-bit data and an 18-bit accumulator, 4$\times$4$\times$8 with 8-bit data and 19 bits, and 3$\times$3$\times$3 with 4-bit data and 10 bits. All pass with extreme-value vectors, which shows that the bound is tight and not merely conservative.
+
+\subsection{Phase I cycle accounting}
+Counting the accepted start cycle as cycle 0, the 4$\times$4$\times$4 job passes through CLEAR at cycle 1, RUN at cycles 2--11, RETIRE at cycle 12 and DONE at cycle 13. The waveform table from the Phase I regression shows the wavefront directly. The number of PEs doing useful work in each RUN cycle is 1, 3, 6, 10, 12, 12, 10, 6, 3, 1 (Fig.~\ref{fig:active}), which sums to the 64 MACs of the job, and the first result pulse, from PE$(0,0)$, arrives one cycle after its final MAC at $t=3$. The last result, from PE$(3,3)$, is captured in RETIRE. Fig.~\ref{fig:timing} shows the same trace as a timing diagram.
+
+\begin{figure}[t]
+\centering
+\resizebox{0.95\columnwidth}{!}{%
+\begin{tikzpicture}[x=0.62cm,y=0.2cm]
+\draw[thick] (0,0)--(10.2,0);
+\draw[thick] (0,0)--(0,14.5);
+\foreach \v in {0,4,8,12}{
+  \draw (0,\v)--(-0.15,\v) node[left,font=\scriptsize] {\v};
+}
+\foreach \t/\n in {0/1,1/3,2/6,3/10,4/12,5/12,6/10,7/6,8/3,9/1}{
+  \draw[thick,pattern=north east lines,pattern color=black] (\t+0.15,0) rectangle (\t+0.85,\n);
+  \node[font=\scriptsize,above] at (\t+0.5,\n) {\n};
+  \node[font=\scriptsize,below] at (\t+0.5,0) {\t};
+}
+\node[font=\scriptsize,rotate=90] at (-1.2,7) {active PEs};
+\node[font=\scriptsize] at (5.1,-2.6) {RUN cycle $t$};
+\end{tikzpicture}}
+\caption{Active PEs per RUN cycle for the 4$\times$4$\times$4 job (measured in RTL simulation). The mesh fills, runs at 12 of 16 PEs at the widest point and drains.}\label{fig:active}
+\end{figure}
+
+Utilization over the RUN window is $64/(16\times10)=40\%$, and over start-to-done it is $64/(16\times13)=30.8\%$. The shortfall is fill and drain overhead for an isolated tile, not a defect; it motivates the overlap of load and compute in Phase II.
+
+\begin{table}[t]
+\centering
+\caption{Phase I waveform trace, 4$\times$4$\times$4 job (cycle 0 = accepted start)}\label{tab:wave}
+\footnotesize
+\begin{tabular}{@{}rllp{1.45in}@{}}
+\toprule
+Cycle & State & Active PEs & PE results captured\\
+\midrule
+1 & CLEAR & 0 & ---\\
+2 & RUN & 1 & ---\\
+3 & RUN & 3 & ---\\
+4 & RUN & 6 & ---\\
+5 & RUN & 10 & ---\\
+6 & RUN & 12 & (0,0)\\
+7 & RUN & 12 & (0,1), (1,0)\\
+8 & RUN & 10 & (0,2), (1,1), (2,0)\\
+9 & RUN & 6 & (0,3), (1,2), (2,1), (3,0)\\
+10 & RUN & 3 & (1,3), (2,2), (3,1)\\
+11 & RUN & 1 & (2,3), (3,2)\\
+12 & RETIRE & 0 & (3,3)\\
+13 & DONE & 0 & done and c\_valid pulse\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\resizebox{0.88\textwidth}{!}{%
+\begin{tikzpicture}[x=0.95cm,y=0.72cm]
+\node[font=\scriptsize,anchor=east] at (-0.2,0.7) {cycle};
+\foreach \c in {0,...,13}{
+  \node[font=\scriptsize] at (\c+0.5,0.7) {\c};
+  \draw[dotted] (\c,0.35)--(\c,-7.0);
+}
+\draw[dotted] (14,0.35)--(14,-7.0);
+% start
+\node[font=\scriptsize,anchor=east] at (-0.2,-0.8) {start};
+\draw[thick] (0,-1.0)--(0,-1.0)--(0,-0.6)--(1,-0.6)--(1,-1.0)--(14,-1.0);
+% state
+\node[font=\scriptsize,anchor=east] at (-0.2,-2.1) {state};
+\draw[thick] (0,-2.4) rectangle (1,-1.8); \node[font=\tiny] at (0.5,-2.1) {IDLE};
+\draw[thick] (1,-2.4) rectangle (2,-1.8); \node[font=\tiny] at (1.5,-2.1) {CLEAR};
+\draw[thick] (2,-2.4) rectangle (12,-1.8); \node[font=\scriptsize] at (7,-2.1) {RUN (10 cycles)};
+\draw[thick] (12,-2.4) rectangle (13,-1.8); \node[font=\tiny] at (12.5,-2.1) {RETIRE};
+\draw[thick] (13,-2.4) rectangle (14,-1.8); \node[font=\tiny] at (13.5,-2.1) {DONE};
+% busy
+\node[font=\scriptsize,anchor=east] at (-0.2,-3.1) {busy};
+\draw[thick] (0,-3.4)--(1,-3.4)--(1,-3.0)--(13,-3.0)--(13,-3.4)--(14,-3.4);
+% done and c_valid
+\node[font=\scriptsize,anchor=east] at (-0.2,-4.1) {done, c\_valid};
+\draw[thick] (0,-4.4)--(13,-4.4)--(13,-4.0)--(14,-4.0)--(14,-4.4);
+% active PEs
+\node[font=\scriptsize,anchor=east] at (-0.2,-5.2) {active PEs};
+\foreach \c/\v in {1/0,2/1,3/3,4/6,5/10,6/12,7/12,8/10,9/6,10/3,11/1,12/0,13/0}{
+  \node[font=\scriptsize] at (\c+0.5,-5.2) {\v};
+}
+% results
+\node[font=\scriptsize,anchor=east] at (-0.2,-6.3) {PE results};
+\foreach \c/\v in {6/1,7/2,8/3,9/4,10/3,11/2,12/1}{
+  \node[font=\scriptsize] at (\c+0.5,-6.3) {\v};
+}
+\draw[thick] (0,-7.0)--(14,-7.0);
+\end{tikzpicture}}
+\caption{Phase I control and activity timing for one 4$\times$4$\times$4 job (cycle 0 = accepted start). The numbers under ``PE results'' count how many PE results are captured in that cycle; they follow the anti-diagonals of the mesh.}\label{fig:timing}
+\end{figure*}
+
+\subsection{Engine versus single-MAC baseline}
+Table~\ref{tab:cmp} compares the systolic engine with the baseline over all fourteen benchmarked configurations. Compute-only speed-up is baseline RUN cycles over engine RUN cycles; end-to-end speed-up includes CLEAR, RETIRE and DONE.
+
+\begin{table*}[t]
+\centering
+\caption{Systolic engine versus single-MAC baseline: all configurations measured in RTL simulation (start cycle = 0)}\label{tab:cmp}
+\footnotesize
+\begin{tabular}{@{}cccccccccc@{}}
+\toprule
+$M{\times}N{\times}K$ & DATA\_W/ACC\_W & PIPE & PEs & engine RUN & engine total & baseline RUN/total & speed-up (RUN) & speed-up (total) & PE util. (RUN)\\
+\midrule
+1$\times$1$\times$1 & 8/32 & 0 & 1 & 1 & 4 & 1/3 & 1.00$\times$ & 0.75$\times$ & 100.0\%\\
+2$\times$2$\times$2 & 8/32 & 0 & 4 & 4 & 7 & 8/10 & 2.00$\times$ & 1.43$\times$ & 50.0\%\\
+3$\times$3$\times$3 & 8/32 & 0 & 9 & 7 & 10 & 27/29 & 3.86$\times$ & 2.90$\times$ & 42.9\%\\
+4$\times$4$\times$4 & 8/32 & 0 & 16 & 10 & 13 & 64/66 & 6.40$\times$ & 5.08$\times$ & 40.0\%\\
+4$\times$4$\times$4 & 8/32 & 1 & 16 & 11 & 14 & 64/66 & 5.82$\times$ & 4.71$\times$ & 36.4\%\\
+4$\times$4$\times$4 & 8/18 & 0 & 16 & 10 & 13 & 64/66 & 6.40$\times$ & 5.08$\times$ & 40.0\%\\
+4$\times$4$\times$4 & 16/40 & 0 & 16 & 10 & 13 & 64$^\dagger$/66$^\dagger$ & 6.40$\times$ & 5.08$\times$ & 40.0\%\\
+2$\times$3$\times$5 & 8/32 & 0 & 6 & 8 & 11 & 30/32 & 3.75$\times$ & 2.91$\times$ & 62.5\%\\
+5$\times$2$\times$3 & 8/32 & 1 & 10 & 9 & 12 & 30/32 & 3.33$\times$ & 2.67$\times$ & 33.3\%\\
+3$\times$4$\times$7 & 12/32 & 0 & 12 & 12 & 15 & 84$^\dagger$/86$^\dagger$ & 7.00$\times$ & 5.73$\times$ & 58.3\%\\
+4$\times$4$\times$8 & 8/19 & 1 & 16 & 15 & 18 & 128$^\dagger$/130$^\dagger$ & 8.53$\times$ & 7.22$\times$ & 53.3\%\\
+3$\times$3$\times$3 & 4/10 & 1 & 9 & 8 & 11 & 27$^\dagger$/29$^\dagger$ & 3.38$\times$ & 2.64$\times$ & 37.5\%\\
+6$\times$6$\times$6 & 8/32 & 0 & 36 & 16 & 19 & 216$^\dagger$/218$^\dagger$ & 13.50$\times$ & 11.47$\times$ & 37.5\%\\
+8$\times$8$\times$8 & 8/32 & 1 & 64 & 23 & 26 & 512/514 & 22.26$\times$ & 19.77$\times$ & 34.8\%\\
+\bottomrule
+\end{tabular}\\[2pt]
+{\footnotesize $^\dagger$ Baseline cycles from the closed form $MNK$ (+2); no baseline simulation was run for that configuration. All other baseline entries are RTL-measured.}
+\end{table*}
+
+For 4$\times$4$\times$4 the engine needs 10 RUN cycles against 64, a 6.40$\times$ compute-only gain, and 13 cycles against 66 end to end, a 5.08$\times$ gain. For 8$\times$8$\times$8 with \code{PIPE=1} the figures are 22.3$\times$ and 19.8$\times$. The gain grows with array size because the engine needs about $K+M+N$ cycles while the baseline needs $MNK$. For a 1$\times$1$\times$1 job the engine is slower end to end (4 cycles against 3) because of control overhead, and utilization of an isolated tile falls as the array grows because fill and drain scale with $M+N$. The comparison is of cycles, not of area or energy: the engine uses $MN$ MAC datapaths and the baseline one. Baseline entries marked with a dagger in Table~\ref{tab:cmp} are closed-form values rather than separate baseline simulations; the engine columns are all RTL-measured.
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}[t]{0.48\textwidth}\centering
+\resizebox{0.95\textwidth}{!}{%
+\begin{tikzpicture}[x=0.62cm,y=0.19cm]
+\draw[thick] (0,0)--(9.4,0);
+\draw[thick] (0,0)--(0,24.5);
+\foreach \v in {0,5,10,15,20}{\draw (0,\v)--(-0.15,\v) node[left,font=\scriptsize] {\v};}
+\foreach \n in {1,2,3,4,5,6,7,8,9}{\draw (\n,0)--(\n,-0.9) node[below,font=\scriptsize,yshift=0.5pt] {\n};}
+\draw[thick] (1,1.0)--(2,2.0)--(3,3.86)--(4,6.4)--(6,13.5)--(8,22.26);
+\foreach \x/\y in {1/1.0,2/2.0,3/3.86,4/6.4,8/22.26}{\fill (\x,\y) circle (2.2pt);}
+\draw[thick,fill=white] (6,13.5) circle (2.2pt);
+\node[font=\scriptsize,anchor=south east] at (4,6.4) {6.40};
+\node[font=\scriptsize,anchor=south east] at (8,22.26) {22.26};
+\node[font=\scriptsize,anchor=north west] at (6.15,12.5) {13.50};
+\node[font=\scriptsize] at (4.7,-4.0) {array size $n$ for an $n{\times}n{\times}n$ job};
+\node[font=\scriptsize,rotate=90] at (-1.6,12) {compute-only speed-up};
+\end{tikzpicture}}\\[2pt]
+{\footnotesize (a) Compute-only speed-up over the single-MAC baseline. Filled markers: baseline measured in RTL; open marker ($n=6$): closed-form baseline. $n=8$ uses PIPE=1.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\centering
+\resizebox{0.95\textwidth}{!}{%
+\begin{tikzpicture}[x=0.52cm,y=0.043cm]
+\draw[thick] (0,0)--(11.2,0);
+\draw[thick] (0,0)--(0,112);
+\foreach \v in {0,20,40,60,80,100}{\draw (0,\v)--(-0.15,\v) node[left,font=\scriptsize] {\v};}
+\foreach \n in {2,3,4,5,6,7,8,9,10}{\draw (\n,0)--(\n,-3) node[below,font=\scriptsize,yshift=0.5pt] {\n};}
+\draw[thick] (2,4)--(3,9)--(4,16)--(5,25)--(6,36)--(8,64)--(9,81)--(10,100);
+\foreach \x/\y in {2/4,3/9,4/16,5/25,6/36,8/64,9/81,10/100}{\fill (\x,\y) circle (2.2pt);}
+\draw[thick,dash pattern=on 4pt off 3pt] (0,90)--(11.2,90);
+\node[font=\scriptsize,anchor=south west] at (0.2,91) {90 DSP48E1 available (XC7A35T)};
+\node[font=\scriptsize,anchor=north west] at (9.2,79) {81};
+\node[font=\scriptsize,anchor=south east] at (9.85,100) {100};
+\node[font=\scriptsize] at (5.6,-13) {array size $n$ ($n{\times}n$ PEs)};
+\node[font=\scriptsize,rotate=90] at (-1.7,55) {DSP48E1 blocks used};
+\end{tikzpicture}}\\[2pt]
+{\footnotesize (b) DSP48E1 use of the engine in Yosys mapping: one block per PE. The 10$\times$10 engine exceeds the 90 available.}
+\end{minipage}
+\caption{Scaling of the Phase II engine: cycle gain from RTL simulation (a) and DSP cost from Yosys mapping (b).}\label{fig:scale}
+\end{figure*}
+
+\subsection{Utilization model}
+The utilization values in Table~\ref{tab:cmp} follow from the schedule. An isolated tile performs $MNK$ MACs on $MN$ PEs over $T_{\mathrm{RUN}}$ cycles, so
+\begin{equation}
+U=\frac{MNK}{MN\,T_{\mathrm{RUN}}}=\frac{K}{K+M+N-2+\mathrm{PIPE}},\qquad S_{\mathrm{RUN}}=\frac{MNK}{T_{\mathrm{RUN}}}.
+\end{equation}
+For $K=4$ and a 4$\times$4 array this gives 40\%, and for 2$\times$3$\times$5 it gives $5/8=62.5\%$, both matching the measurements. For a square $n\times n\times n$ job, $U=n/(3n-2)$, which falls toward one third as the array grows. Utilization rises with the reduction length because fill and drain are fixed costs: for a 4$\times$4 array with \code{PIPE=0}, $K=8$ gives $8/14=57.1\%$ and $K=16$ gives $16/22=72.7\%$. These two values are evaluations of the equation, not additional measurements; the measured 4$\times$4$\times$8 job with \code{PIPE=1} gives $8/15=53.3\%$. The practical consequence is that a small array is used best on long reductions or on streams of jobs that overlap fill and drain.
+
+\subsection{Streaming through the handshake top}
+Table~\ref{tab:stream} gives results for 32 back-to-back jobs with a host that never stalls. Load is the time to write both matrices at one element per cycle, equal to $MK+KN$. Steady period is the mean spacing between DONE pulses after the pipeline fills.
+
+\begin{table}[t]
+\centering
+\caption{Streaming 32 jobs (cycles per job)}\label{tab:stream}
+\footnotesize
+\begin{tabular}{@{}lcrrrrr@{}}
+\toprule
+$M{\times}N{\times}K$ & banks & load & compute & drain & period & MAC/cyc\\
+\midrule
+4$\times$4$\times$4 & 1 & 32 & 14 & 16 & 47 & 1.349\\
+4$\times$4$\times$4 & 2 & 32 & 14 & 16 & 33 & 1.889\\
+6$\times$6$\times$6 & 2 & 72 & 20 & 36 & 73 & 2.892\\
+8$\times$8$\times$8 & 1 & 128 & 26 & 64 & 155 & 3.262\\
+8$\times$8$\times$8 & 2 & 128 & 26 & 64 & 129 & 3.886\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Loading is longer than computing in every case, so the system is interface-bound. Double buffering hides computation and result draining behind the next load, cutting the 4$\times$4$\times$4 period from 47 to 33 cycles (1.42$\times$) and the 8$\times$8$\times$8 period from 155 to 129. It cannot exceed the analytical bound
+\begin{equation}
+\frac{MNK}{MK+KN+1}\ \text{MAC/cycle},
+\end{equation}
+which is 1.94 for 4$\times$4$\times$4 and 3.97 for 8$\times$8$\times$8; the measured whole-run values sit just below it because they include pipeline fill and the final drain. A larger array only helps if the host port can feed it, which is why widening the write path is the first extension in Section~\ref{sec:future}.
+
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[x=0.78cm,y=0.026cm]
+\draw[thick] (0,0)--(7.2,0);
+\draw[thick] (0,0)--(0,172);
+\foreach \v in {0,40,80,120,160}{\draw (0,\v)--(-0.12,\v) node[left,font=\scriptsize] {\v};}
+\foreach \x/\v/\p in {0.5/32/none,1.2/47/a,1.9/33/b,4.3/128/none,5.0/155/a,5.7/129/b}{
+  \ifx\p a
+    \draw[thick,pattern=north east lines,pattern color=black] (\x-0.28,0) rectangle (\x+0.28,\v);
+  \else
+    \ifx\p b
+      \draw[thick,pattern=crosshatch,pattern color=black] (\x-0.28,0) rectangle (\x+0.28,\v);
+    \else
+      \draw[thick] (\x-0.28,0) rectangle (\x+0.28,\v);
+    \fi
+  \fi
+  \node[font=\scriptsize,above] at (\x,\v) {\v};
+}
+\node[font=\scriptsize] at (1.2,-14) {4$\times$4$\times$4};
+\node[font=\scriptsize] at (5.0,-14) {8$\times$8$\times$8};
+\node[font=\scriptsize,rotate=90] at (-1.0,85) {cycles per job};
+\draw[thick] (0.3,158) rectangle (0.6,166); \node[font=\scriptsize,anchor=west] at (0.65,162) {load time};
+\draw[thick,pattern=north east lines,pattern color=black] (0.3,138) rectangle (0.6,146); \node[font=\scriptsize,anchor=west] at (0.65,142) {1 bank};
+\draw[thick,pattern=crosshatch,pattern color=black] (0.3,118) rectangle (0.6,126); \node[font=\scriptsize,anchor=west] at (0.65,122) {2 banks};
+\end{tikzpicture}}
+\caption{Load time and measured steady period per job for one and two banks. With two banks the period approaches the load time, so the host port is the limit.}\label{fig:stream}
+\end{figure}
+
+\subsection{Requantizer}
+For 64,000 products from random INT8 4$\times$4$\times$4 matrices (exact range $-44{,}355$ to $44{,}971$), the requantizer to INT8 never exceeds 0.5 output LSB of error on unsaturated outputs, with an RMS error near 0.29 LSB. At small shifts most outputs saturate (99.1\% at shift 0, 13.5\% at shift 7, 0.3\% at shift 8), so the shift must be chosen from the data range. The exact accumulator value remains available.
+
+\begin{table}[t]
+\centering
+\caption{INT8 requantizer error (64,000 products, round-half-up, no ReLU)}\label{tab:quant}
+\footnotesize
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Shift & saturated & max $|$error$|$ (LSB) & RMS (LSB)\\
+\midrule
+0 & 99.1\% & 0.000 & 0.000\\
+1 & 98.1\% & 0.500 & 0.343\\
+2 & 96.3\% & 0.500 & 0.308\\
+4 & 84.9\% & 0.500 & 0.289\\
+6 & 44.9\% & 0.500 & 0.288\\
+7 & 13.5\% & 0.500 & 0.288\\
+8 & 0.3\% & 0.500 & 0.289\\
+9 & 0.0\% & 0.500 & 0.288\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Synthesis Results}
+Yosys 0.33 with \code{synth\_xilinx -family xc7} (flattened, \code{check -assert} clean, run on 23 November 2026) maps the designs to Xilinx 7-series primitives. Table~\ref{tab:synth} lists selected rows against the XC7A35T, which has 20,800 LUTs, 41,600 flip-flops and 90 DSP48E1 blocks \cite{ds180}. \textbf{These are Yosys mapping counts, not Vivado results.} Vivado packs logic differently and is the only source of timing.
+
+\begin{table}[t]
+\centering
+\caption{Yosys 7-series mapping (4$\times$4$\times$4 unless noted)}\label{tab:synth}
+\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Design & LUT & FF & DSP & port bits\\
+\midrule
+Phase I \code{axivex\_top} & 202 & 1399 & 16 & 776\\
+Engine, PIPE=0 & 221 & 124 & 16 & 776\\
+Engine, PIPE=1 & 231 & 196 & 16 & 776\\
+Engine with Phase I PE & 237 & 636 & 16 & 776\\
+Single-MAC baseline & 1839 & 523 & 1 & 775\\
+Top, 2 banks, quantizer & 1973 & 680 & 16 & 80\\
+Top, 1 bank, quantizer & 1142 & 422 & 16 & 80\\
+Top, 2 banks, no quantizer & 1780 & 680 & 16 & 80\\
+Engine 8$\times$8$\times$8 & 688 & 863 & 64 & 3080\\
+Engine 9$\times$9$\times$9 & 3964 & 1145 & 81 & 3896\\
+Engine 10$\times$10$\times$10 & 3366 & 1466 & 100 & 4808\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Several observations follow, each limited to what the numbers show. Replacing the Phase I PE with the Phase II PE in the same engine lowers flip-flops from 636 to 124, a difference of exactly 512, which is 16 PEs times 32 bits of removed result register; Yosys places each accumulator in a DSP48E1 P-register, so the absolute flip-flop count is small and Vivado may differ. The handshake top uses more LUTs than Phase I (1973 against 202) because it adds bank storage, bank multiplexers, the result-stream multiplexer and the quantizer; only two parts were isolated by differencing, the quantizer at 193 LUT and the second bank at 866 LUT and 258 FF. The Phase II top exposes 25 input and 55 output bits instead of 259 and 517, which makes it narrow enough for a pin-level design. DSP use equals PE count, so the largest square engine that fits the XC7A35T is 9$\times$9 with 81 of 90 blocks; 10$\times$10 does not fit. LUT and FF counts are not monotonic in array size (the 8$\times$8$\times$8 engine uses fewer LUTs than 6$\times$6$\times$6), and since the cause was not investigated, no per-PE cost model is claimed.
+
+Vivado Tcl scripts and a clock constraint file exist for a configurable Artix-7 part, but they were only syntax-checked. No utilization, worst negative slack, critical path, maximum frequency or power report from Vivado exists.
+
+\section{Discussion and Limitations}
+\begin{table*}[t]
+\centering
+\caption{Phase II objectives and what was delivered}\label{tab:obj}
+\footnotesize
+\begin{tabular}{@{}p{1.45in}p{3.35in}p{2.2in}@{}}
+\toprule
+Objective & Outcome & Evidence\\
+\midrule
+Parameterized array and widths & $M\times N$ mesh, any $K$, checked \code{DATA\_W}/\code{ACC\_W}; illegal parameter sets rejected at elaboration & 14 engine configurations; 22 lint sets clean, 10 rejected\\
+Handshake interface and errors & valid/ready write, commit and result stream; bad address, incomplete commit and duplicate result flagged; backpressure only at job boundaries & 10 top-level runs, 252 jobs\\
+Datapath optimization & duplicate result register and output buffer removed; registered scheduler implemented, timing effect not measured & 636 to 124 FF in Yosys ablation; no Vivado timing\\
+Double buffering & two banks overlap loading with compute and drain & 47 to 33 cycles per 4$\times$4$\times$4 job\\
+Fixed-point extensions & tight accumulator bound, optional round/shift/ReLU/saturate view, INT8$\to$INT32 kept as default & 251,456 quantizer checks; error table\\
+Scalability study & cycle sweep to 8$\times$8$\times$8, Yosys sweep 2$\times$2 to 10$\times$10; DSP ceiling reached at 9$\times$9; no cost model claimed & Table~\ref{tab:cmp}, Fig.~\ref{fig:scale}\\
+Other dataflows & weight- and input-stationary evaluated on paper, deliberately not built & dataflow evaluation note\\
+Tiling beyond the array & not done; only $K$ is unbounded & listed as future work\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\textit{Design rationale.} Output-stationary was chosen because each PE owns one result, which removes a partial-sum network and makes both the schedule and the waveform easy to check by hand. INT8 operands with INT32 accumulation keep the multiplier small, map onto DSP48E1 blocks and leave headroom for long reductions. Registered forwarding at every hop keeps the combinational depth to one multiply-accumulate instead of a path across the mesh. Running without internal stalls was chosen so that the schedule is a closed-form function of $t$, which lets the same equations drive the RTL, the Python model and the Digital Twin. Each choice trades flexibility for verifiability, which suited a design whose main claim is correctness.
+
+\textit{Applications.} The direct workload is matrix multiplication. Dense layers and many convolution implementations reduce to multiply-accumulate, and INT8 operands are common in quantized inference, so a mesh like this is the compute core of a small inference engine. Block transforms in signal and image processing and small fixed-size products in embedded systems can use the same deterministic-latency datapath. The present design is a verified-in-simulation prototype, not a deployed inference chip: it has no neural-network runtime, external memory system, DMA engine, host driver or board demonstration.
+
+\textit{Threats to validity.} The cycle counts come from RTL simulation of the tested configurations and need not hold for others. Yosys counts differ from Vivado counts, and no coverage percentage was measured, so none is quoted. The mutation set was written by the author and measures only the defect classes it contains. The Digital Twin shares its specification with the RTL, which is why it is checked against RTL-generated traces and not only against its own tests.
+
+Two results shape the conclusions of the project. First, the array itself is not the bottleneck: its compute window grows like $K+M+N$ while the host port needs $MK+KN$ cycles per job at one element per cycle, so a wider write path would help more than a larger mesh. Second, the single-tile utilization of 40\% is the price of fill and drain, and the streaming measurements show that overlapping load with compute removes much of the idle time without touching the datapath.
+
+The limits of the work are as follows. No Vivado timing, maximum frequency, power or board measurement exists, and the effect of the registered scheduler (\code{PIPE=1}) on clock frequency is unknown even though it is functionally verified. The speed-ups are cycle ratios, not area- or energy-normalized. Phase I exposes a very wide port interface. Phase II has no stall propagation inside a running job, accepts one element per cycle, supports only $\mathrm{PIPE}\in\{0,1\}$, and has no tiling for matrices larger than the array (only $K$ is unbounded). Weight-stationary and other dataflows were not implemented. There is no formal or gate-level verification, and the Digital Twin is cross-validated on recorded traces, not proven equivalent. Only the documented parameter combinations have been exercised.
+
+\section{Individual Contribution}
+The author specified the architecture and numeric contract; implemented the Phase I and Phase II RTL, testbenches, Python models, scripts and Digital Twin; ran the verification, mutation, benchmark and synthesis flows; and wrote this report. Repository artifacts, regression logs and the commit history record this work.
+
+\section{Conclusion and Future Work}\label{sec:future}
+AXIVEX shows a complete path from a dataflow idea to verified hardware. Phase I established a correct 4$\times$4 output-stationary array whose results match an independent model in directed, random and scenario tests. Phase II generalized it, gave it a handshake interface with double buffering, and replaced the modelled baseline with measured RTL: 10 compute cycles against 64 for 4$\times$4$\times$4, 33 cycles per streamed job with two banks against 47 with one, and an interface-bound throughput that explains where the next gains lie.
+
+The evidence-based next steps, in order, are Vivado implementation to obtain timing, Fmax and power for a named Artix-7 part and to test whether \code{PIPE=1} pays off; a wider host write path or streaming interface; tiling for matrices larger than the mesh; internal stall support; and, only if a workload justifies it, an alternative dataflow.
+
+\balance
+\begin{thebibliography}{9}\small
+\bibitem{kung1982} H. T. Kung, ``Why systolic architectures?,'' \emph{Computer}, vol. 15, no. 1, pp. 37--46, Jan. 1982, doi: 10.1109/MC.1982.1653825.
+\bibitem{jouppi2017} N. P. Jouppi \emph{et al.}, ``In-datacenter performance analysis of a tensor processing unit,'' in \emph{Proc. 44th Annu. Int. Symp. Comput. Archit. (ISCA)}, Toronto, ON, Canada, 2017, pp. 1--12, doi: 10.1145/3079856.3080246.
+\bibitem{genc2021} H. Genc \emph{et al.}, ``Gemmini: Enabling systematic deep-learning architecture evaluation via full-stack integration,'' in \emph{Proc. 58th ACM/IEEE Design Autom. Conf. (DAC)}, 2021, pp. 769--774, doi: 10.1109/DAC18074.2021.9586216.
+\bibitem{chen2016} Y.-H. Chen, J. Emer, and V. Sze, ``Eyeriss: A spatial architecture for energy-efficient dataflow for convolutional neural networks,'' in \emph{Proc. 43rd Int. Symp. Comput. Archit. (ISCA)}, 2016, pp. 367--379, doi: 10.1109/ISCA.2016.40.
+\bibitem{ds180} Xilinx (AMD), ``7 Series FPGAs Data Sheet: Overview,'' DS180.
+\bibitem{iverilog} S. Williams, ``Icarus Verilog.'' [Online]. Available: https://steveicarus.github.io/iverilog/
+\bibitem{verilator} Verilator Project, ``Verilator documentation.'' [Online]. Available: https://verilator.org/guide/latest/
+\bibitem{yosys} C. Wolf, ``Yosys open synthesis suite.'' [Online]. Available: https://yosyshq.net/yosys/
+\end{thebibliography}
+\end{document}

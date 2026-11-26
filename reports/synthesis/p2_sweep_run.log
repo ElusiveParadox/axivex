@@ -1,0 +1,23 @@
+Phase I axivex_top 4x4 (packed 776-bit interface)       LUT    202 FF   1399 DSP   16 CARRY4     6 IBUF  259 OBUF  517
+P2 engine 4x4x4 PIPE=0                                  LUT    221 FF    124 DSP   16 CARRY4    18 IBUF  259 OBUF  517
+P2 engine 4x4x4 PIPE=1                                  LUT    231 FF    196 DSP   16 CARRY4    18 IBUF  259 OBUF  517
+P2 engine 4x4x4 using Phase I PE (ablation)             LUT    237 FF    636 DSP   16 CARRY4    18 IBUF  259 OBUF  517
+Single-MAC baseline 4x4x4                               LUT   1839 FF    523 DSP    1 CARRY4     9 IBUF  259 OBUF  516
+P2 top 4x4x4 banks=2 QUANT=1                            LUT   1973 FF    680 DSP   16 CARRY4    42 IBUF   25 OBUF   55
+P2 top 4x4x4 banks=2 QUANT=0                            LUT   1780 FF    680 DSP   16 CARRY4    25 IBUF   25 OBUF   55
+P2 top 4x4x4 banks=1 QUANT=1                            LUT   1142 FF    422 DSP   16 CARRY4    42 IBUF   25 OBUF   55
+P2 top 4x4x4 banks=1 QUANT=0                            LUT    914 FF    422 DSP   16 CARRY4    25 IBUF   25 OBUF   55
+P2 top 4x4x4 banks=2 PIPE=1                             LUT   1965 FF    752 DSP   16 CARRY4    42 IBUF   25 OBUF   55
+P2 engine 2x2x2 PIPE=0                                  LUT     68 FF     20 DSP    4 CARRY4     6 IBUF   67 OBUF  133
+P2 engine 3x3x3 PIPE=0                                  LUT    199 FF     37 DSP    9 CARRY4    19 IBUF  147 OBUF  293
+P2 engine 5x5x5 PIPE=0                                  LUT    729 FF    251 DSP   25 CARRY4    45 IBUF  403 OBUF  805
+P2 engine 6x6x6 PIPE=0                                  LUT    861 FF    416 DSP   36 CARRY4    54 IBUF  579 OBUF 1157
+P2 engine 8x8x8 PIPE=0                                  LUT    688 FF    863 DSP   64 CARRY4    43 IBUF 1027 OBUF 2053
+P2 engine 9x9x9 PIPE=0                                  LUT   3964 FF   1145 DSP   81 CARRY4    94 IBUF 1299 OBUF 2597
+P2 engine 10x10x10 PIPE=0                               LUT   3366 FF   1466 DSP  100 CARRY4    99 IBUF 1603 OBUF 3205
+P2 top 2x2x2 banks=2                                    LUT    881 FF    166 DSP    4 CARRY4    39 IBUF   23 OBUF   53
+P2 top 6x6x6 banks=2                                    LUT   4426 FF   1655 DSP   36 CARRY4    83 IBUF   27 OBUF   57
+P2 top 8x8x8 banks=2                                    LUT   5284 FF   3053 DSP   64 CARRY4    66 IBUF   27 OBUF   57
+P2 engine 4x4x4 DATA_W=4 ACC_W=12                       LUT   1212 FF    348 DSP    0 CARRY4    66 IBUF  131 OBUF  197
+P2 engine 4x4x4 DATA_W=16 ACC_W=40                      LUT    349 FF    188 DSP   16 CARRY4    18 IBUF  515 OBUF  645
+P2 engine 4x4x8 (K=8) ACC_W=32                          LUT    292 FF    125 DSP   16 CARRY4    20 IBUF  515 OBUF  517

@@ -1,0 +1,23 @@
+[KILLED  ] final result omits last product  (caught by pe testbench)
+[KILLED  ] unsigned multiply  (caught by pe testbench)
+[KILLED  ] zero- instead of sign-extension  (caught by pe testbench)
+[KILLED  ] B last marker on wrong term  (caught by top testbench)
+[KILLED  ] B operand index off by one  (caught by top testbench)
+[KILLED  ] RUN window one cycle short  (caught by top testbench)
+[EQUIV   ] RETIRE exits without waiting (early done)
+[KILLED  ] accumulator not cleared by clear_acc  (caught by pe testbench)
+[KILLED  ] output buffer not cleared on new job  (caught by top testbench)
+[KILLED  ] A valid not forwarded east  (caught by pe testbench)
+[KILLED  ] A data forwarded with no register delay on B (b_out swapped to a_in)  (caught by pe testbench)
+[KILLED  ] start is level- not edge-sensitive  (caught by top testbench)
+[KILLED  ] controller not reset  (caught by top testbench)
+[KILLED  ] input buffers not latched (live ports)  (caught by top testbench)
+[KILLED  ] result_valid sticky (never self-clears)  (caught by pe testbench)
+[KILLED  ] busy low during RUN  (caught by top testbench)
+[KILLED  ] DONE never returns to IDLE  (caught by top testbench)
+[KILLED  ] c_valid asserted from capture of first element  (caught by outbuf testbench)
+[KILLED  ] duplicate capture not detected  (caught by outbuf testbench)
+
+18/18 non-equivalent mutants killed; 1 equivalent
+  equivalent: RETIRE exits without waiting (early done)
+    reason: RETIRE always lasts exactly one cycle: the last PE result_valid coincides with the first RETIRE cycle, so the wait guard never has to stall. It becomes observable only if the array latency changes (Phase II).
